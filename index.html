@@ -679,16 +679,16 @@
 
       return {
         accounts: [
-          { id: 'acc_kbank_422', name: 'KBank-422', type: 'bank', initialBalance: 25000, color: '#138f2d' },
-          { id: 'acc_kbank_251', name: 'KBank-251', type: 'bank', initialBalance: 14500, color: '#16a34a' },
-          { id: 'acc_kbank_577', name: 'KBank-577', type: 'bank', initialBalance: 48000, color: '#15803d' },
-          { id: 'acc_scb', name: 'SCB', type: 'bank', initialBalance: 32000, color: '#4e2e7f' },
-          { id: 'acc_ktb', name: 'KTB', type: 'bank', initialBalance: 18500, color: '#00a3e0' },
-          { id: 'acc_cash', name: 'เงินสด', type: 'cash', initialBalance: 4500, color: '#d97706' }
+          { id: 'acc_kbank_422', name: 'KBank-422', type: 'bank', initialBalance: 0, color: '#138f2d' },
+          { id: 'acc_kbank_251', name: 'KBank-251', type: 'bank', initialBalance: 0, color: '#16a34a' },
+          { id: 'acc_kbank_577', name: 'KBank-577', type: 'bank', initialBalance: 0, color: '#15803d' },
+          { id: 'acc_scb', name: 'SCB', type: 'bank', initialBalance: 0, color: '#4e2e7f' },
+          { id: 'acc_ktb', name: 'KTB', type: 'bank', initialBalance: 0, color: '#00a3e0' },
+          { id: 'acc_cash', name: 'เงินสด', type: 'cash', initialBalance: 0, color: '#d97706' }
         ],
         investments: [
-          { id: 'inv_jepi', name: 'หุ้น-JEPI', initialValue: 45000, color: '#7c3aed' },
-          { id: 'inv_ant', name: 'หุ้น-ANT', initialValue: 28000, color: '#2563eb' }
+          { id: 'inv_jepi', name: 'หุ้น-JEPI', initialValue: 0, color: '#7c3aed' },
+          { id: 'inv_ant', name: 'หุ้น-ANT', initialValue: 0, color: '#2563eb' }
         ],
         categories: {
           income: ['เงินเดือน', 'รายได้เสริม', 'เงินปันผล', 'รางวัล'],
@@ -705,127 +705,7 @@
             'YouTube'
           ]
         },
-        transactions: [
-          {
-            id: 'tx_1',
-            type: 'income',
-            accountId: 'acc_kbank_422',
-            category: 'เงินเดือน',
-            amount: 42000,
-            date: `${yyyy}-${mm}-01`,
-            note: 'เงินเดือนประจำเดือน'
-          },
-          {
-            id: 'tx_2',
-            type: 'expense',
-            accountId: 'acc_scb',
-            category: 'ที่พัก',
-            amount: 8500,
-            date: `${yyyy}-${mm}-02`,
-            note: 'ค่าเช่าคอนโด'
-          },
-          {
-            id: 'tx_3',
-            type: 'expense',
-            accountId: 'acc_kbank_251',
-            category: 'ค่าน้ำค่าไฟ',
-            amount: 1850,
-            date: `${yyyy}-${mm}-04`,
-            note: 'บิลค่าไฟ + ค่าน้ำ'
-          },
-          {
-            id: 'tx_4',
-            type: 'expense',
-            accountId: 'acc_kbank_251',
-            category: 'ค่าอินเตอร์เน็ต',
-            amount: 640,
-            date: `${yyyy}-${mm}-05`,
-            note: 'อินเทอร์เน็ตบ้านรายเดือน'
-          },
-          {
-            id: 'tx_5',
-            type: 'expense',
-            accountId: 'acc_kbank_251',
-            category: 'Netflix',
-            amount: 419,
-            date: `${yyyy}-${mm}-06`,
-            note: 'แพ็กเกจ Ultra HD'
-          },
-          {
-            id: 'tx_6',
-            type: 'expense',
-            accountId: 'acc_kbank_251',
-            category: 'YouTube',
-            amount: 179,
-            date: `${yyyy}-${mm}-06`,
-            note: 'YouTube Premium'
-          },
-          {
-            id: 'tx_7',
-            type: 'transfer',
-            fromAccountId: 'acc_kbank_422',
-            toAccountId: 'acc_kbank_577',
-            amount: 10000,
-            date: `${yyyy}-${mm}-07`,
-            note: 'โอนเก็บเข้าบัญชีออม'
-          },
-          {
-            id: 'tx_8',
-            type: 'deposit_withdraw',
-            subType: 'withdraw',
-            accountId: 'acc_ktb',
-            amount: 3000,
-            date: `${yyyy}-${mm}-08`,
-            note: 'กดเงินสดไว้ใช้จ่ายรายสัปดาห์'
-          },
-          {
-            id: 'tx_9',
-            type: 'expense',
-            accountId: 'acc_cash',
-            category: 'อาหารเครื่องดื่ม',
-            amount: 1250,
-            date: `${yyyy}-${mm}-10`,
-            note: 'ค่าอาหารกลางวันและกาแฟ'
-          },
-          {
-            id: 'tx_10',
-            type: 'invest',
-            subType: 'buy',
-            accountId: 'acc_kbank_422',
-            investmentId: 'inv_jepi',
-            amount: 5000,
-            date: `${yyyy}-${mm}-12`,
-            note: 'DCA หุ้น-JEPI ประจำเดือน'
-          },
-          {
-            id: 'tx_11',
-            type: 'invest',
-            subType: 'dividend',
-            accountId: 'acc_kbank_577',
-            investmentId: 'inv_jepi',
-            amount: 420,
-            date: `${yyyy}-${mm}-15`,
-            note: 'รับเงินปันผล JEPI'
-          },
-          {
-            id: 'tx_12',
-            type: 'income',
-            accountId: 'acc_scb',
-            category: 'รายได้เสริม',
-            amount: 6500,
-            date: `${pY}-${pM}-25`,
-            note: 'งานฟรีแลนซ์ออกแบบ'
-          },
-          {
-            id: 'tx_13',
-            type: 'expense',
-            accountId: 'acc_kbank_251',
-            category: 'เดินทาง',
-            amount: 1600,
-            date: `${pY}-${pM}-28`,
-            note: 'ค่าน้ำมันและทางด่วน'
-          }
-        ]
+        transactions: []
       };
     }
 
@@ -856,16 +736,9 @@
         return;
       }
 
-      // ย้ายข้อมูลเก่าจาก localStorage ขึ้น Cloud เฉพาะครั้งแรกที่ไม่พบข้อมูลบน Cloud
-      let initialData = getDefaultData();
-      try {
-        const oldData = localStorage.getItem(STORAGE_KEY);
-        if (oldData) initialData = JSON.parse(oldData);
-      } catch (e) {
-        console.warn('อ่านข้อมูลเดิมจาก localStorage ไม่สำเร็จ:', e);
-      }
-
-      appData = initialData;
+      // สมาชิกใหม่เริ่มต้นด้วยข้อมูลว่างและยอดเงินเป็นศูนย์เสมอ
+      // ไม่ดึง localStorage มาใช้ เพื่อป้องกันข้อมูลของผู้ใช้อื่นในเครื่องเดียวกันปะปน
+      appData = getDefaultData();
       await saveData();
       showToast('เริ่มต้นฐานข้อมูลของบัญชีนี้เรียบร้อย');
     }
