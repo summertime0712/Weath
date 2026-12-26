@@ -40,7 +40,6 @@
       font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
       background-color: #f8fafc;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -66,50 +65,217 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
 
-  <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-50 via-indigo-50/60 to-violet-50 p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-9 tab-fade">
-      <div class="flex flex-col items-center text-center mb-7">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200 mb-4">
-          <i class="ph-fill ph-wallet text-4xl"></i>
+  <!-- ==================== AUTH SCREEN (LOGIN / REGISTER / FORGOT / RESET) ==================== -->
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-50 via-indigo-50/60 to-violet-50 p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-9 my-auto">
+
+      <!-- 1. LOGIN VIEW -->
+      <div id="auth-view-login" class="tab-fade">
+        <div class="flex flex-col items-center text-center mb-7">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200 mb-4">
+            <i class="ph-fill ph-wallet text-4xl"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-slate-900 tracking-tight">กระเป๋าเงินของฉัน</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1.5">เข้าสู่ระบบเพื่อจัดการรายรับ-รายจ่ายและพอร์ตการลงทุน</p>
         </div>
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">กระเป๋าเงินของฉัน</h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">เข้าสู่ระบบเพื่อจัดการรายรับ-รายจ่ายและพอร์ตการลงทุน</p>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-medium text-slate-700 mb-1.5">อีเมล (Email)</label>
+            <div class="relative">
+              <i class="ph ph-envelope-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="login-email" type="email" required autocomplete="email" placeholder="กรอกอีเมลของคุณ" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="login-password" class="block text-xs font-medium text-slate-700">รหัสผ่าน (Password)</label>
+              <button type="button" onclick="switchAuthView('forgot')" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 transition">
+                ลืมรหัสผ่าน?
+              </button>
+            </div>
+            <div class="relative">
+              <i class="ph ph-lock-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน" class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              <button type="button" onclick="toggleInputPassword('login-password', 'login-password-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-lg transition" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+                <i id="login-password-eye" class="ph ph-eye text-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-alert" class="hidden items-center gap-2 p-3 rounded-xl text-xs font-medium">
+            <i id="login-alert-icon" class="ph ph-warning-circle text-base shrink-0"></i>
+            <span id="login-alert-text"></span>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 transition shadow-md shadow-indigo-200 flex items-center justify-center gap-2">
+            <i class="ph ph-sign-in text-lg"></i>
+            เข้าสู่ระบบ
+          </button>
+
+          <div class="pt-2 text-center">
+            <p class="text-xs text-slate-500">
+              ยังไม่มีบัญชีใช่ไหม?
+              <button type="button" onclick="switchAuthView('register')" class="font-semibold text-indigo-600 hover:text-indigo-700 ml-1 transition">
+                สมัครสมาชิกใหม่
+              </button>
+            </p>
+          </div>
+        </form>
       </div>
 
-      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label for="login-username" class="block text-xs font-medium text-slate-700 mb-1.5">อีเมล (Email)</label>
-          <div class="relative">
-            <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-            <input id="login-username" type="email" required autocomplete="email" placeholder="กรอกอีเมล" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+      <!-- 2. REGISTER VIEW -->
+      <div id="auth-view-register" class="hidden tab-fade">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200 mb-3">
+            <i class="ph-fill ph-user-plus text-3xl"></i>
           </div>
+          <h1 class="text-2xl font-bold text-slate-900 tracking-tight">สมัครบัญชีใหม่</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">สร้างบัญชีส่วนตัวเพื่อเริ่มบันทึกรายรับ-รายจ่าย</p>
         </div>
 
-        <div>
-          <label for="login-password" class="block text-xs font-medium text-slate-700 mb-1.5">รหัสผ่าน (Password)</label>
-          <div class="relative">
-            <i class="ph ph-lock-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-            <input id="login-password" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน" class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-lg transition" aria-label="แสดงหรือซ่อนรหัสผ่าน">
-              <i id="login-password-eye" class="ph ph-eye text-lg"></i>
+        <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5">
+          <div>
+            <label for="reg-display-name" class="block text-xs font-medium text-slate-700 mb-1.5">ชื่อที่ใช้แสดงในเว็บ <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <i class="ph ph-user-circle absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="reg-display-name" type="text" required maxlength="40" placeholder="เช่น ต้น, คุณเอ, MyWallet" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-email" class="block text-xs font-medium text-slate-700 mb-1.5">อีเมล (Email) <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <i class="ph ph-envelope-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="reg-email" type="email" required autocomplete="email" placeholder="example@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-password" class="block text-xs font-medium text-slate-700 mb-1.5">รหัสผ่าน (Password) <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <i class="ph ph-lock-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="reg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร" class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              <button type="button" onclick="toggleInputPassword('reg-password', 'reg-password-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-lg transition">
+                <i id="reg-password-eye" class="ph ph-eye text-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-confirm-password" class="block text-xs font-medium text-slate-700 mb-1.5">ยืนยันรหัสผ่าน (Confirm Password) <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <i class="ph ph-lock-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="reg-confirm-password" type="password" required minlength="8" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง" class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              <button type="button" onclick="toggleInputPassword('reg-confirm-password', 'reg-confirm-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-lg transition">
+                <i id="reg-confirm-eye" class="ph ph-eye text-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="register-alert" class="hidden items-center gap-2 p-3 rounded-xl text-xs font-medium">
+            <i id="register-alert-icon" class="ph ph-warning-circle text-base shrink-0"></i>
+            <span id="register-alert-text"></span>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 transition shadow-md shadow-indigo-200 flex items-center justify-center gap-2">
+            <i class="ph ph-check-circle text-lg"></i>
+            สร้างบัญชี
+          </button>
+
+          <div class="pt-1 text-center">
+            <p class="text-xs text-slate-500">
+              มีบัญชีอยู่แล้ว?
+              <button type="button" onclick="switchAuthView('login')" class="font-semibold text-indigo-600 hover:text-indigo-700 ml-1 transition">
+                กลับไปเข้าสู่ระบบ
+              </button>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- 3. FORGOT PASSWORD VIEW -->
+      <div id="auth-view-forgot" class="hidden tab-fade">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shadow-sm mb-3">
+            <i class="ph-fill ph-key text-3xl"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-slate-900 tracking-tight">ลืมรหัสผ่าน</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1.5">กรอกอีเมลที่ใช้สมัคร ระบบจะส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้ทางอีเมล</p>
+        </div>
+
+        <form id="forgot-form" onsubmit="handleForgotPassword(event)" class="space-y-4">
+          <div>
+            <label for="forgot-email" class="block text-xs font-medium text-slate-700 mb-1.5">อีเมล (Email)</label>
+            <div class="relative">
+              <i class="ph ph-envelope-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="forgot-email" type="email" required autocomplete="email" placeholder="กรอกอีเมลของคุณ" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
+          </div>
+
+          <div id="forgot-alert" class="hidden items-center gap-2 p-3 rounded-xl text-xs font-medium">
+            <i id="forgot-alert-icon" class="ph ph-info text-base shrink-0"></i>
+            <span id="forgot-alert-text"></span>
+          </div>
+
+          <button type="submit" id="forgot-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 transition shadow-md shadow-indigo-200 flex items-center justify-center gap-2">
+            <i class="ph ph-paper-plane-tilt text-lg"></i>
+            ส่งลิงก์รีเซ็ตรหัสผ่าน
+          </button>
+
+          <div class="pt-1 text-center">
+            <button type="button" onclick="switchAuthView('login')" class="text-xs font-semibold text-slate-600 hover:text-indigo-600 inline-flex items-center gap-1 transition">
+              <i class="ph ph-arrow-left"></i> กลับไปหน้าเข้าสู่ระบบ
             </button>
           </div>
+        </form>
+      </div>
+
+      <!-- 4. RESET PASSWORD VIEW (เปิดอัตโนมัติเมื่อกดลิงก์จากอีเมล) -->
+      <div id="auth-view-reset" class="hidden tab-fade">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm mb-3">
+            <i class="ph-fill ph-shield-check text-3xl"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-slate-900 tracking-tight">ตั้งรหัสผ่านใหม่</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">กรุณากำหนดรหัสผ่านใหม่สำหรับบัญชีของคุณ</p>
         </div>
 
-        <div id="login-error" class="hidden items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-medium">
-          <i class="ph ph-warning-circle text-base shrink-0"></i>
-          <span id="login-error-text">อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</span>
-        </div>
+        <form id="reset-form" onsubmit="handleResetPassword(event)" class="space-y-4">
+          <div>
+            <label for="reset-new-password" class="block text-xs font-medium text-slate-700 mb-1.5">รหัสผ่านใหม่</label>
+            <div class="relative">
+              <i class="ph ph-lock-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="reset-new-password" type="password" required minlength="8" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร" class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              <button type="button" onclick="toggleInputPassword('reset-new-password', 'reset-new-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-lg transition">
+                <i id="reset-new-eye" class="ph ph-eye text-lg"></i>
+              </button>
+            </div>
+          </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 transition shadow-md shadow-indigo-200 flex items-center justify-center gap-2">
-          <i class="ph ph-sign-in text-lg"></i>
-          เข้าสู่ระบบ
-        </button>
-        <button type="button" onclick="handleSignUp()" class="w-full py-2.5 rounded-xl border border-indigo-200 text-indigo-700 text-sm font-medium hover:bg-indigo-50 transition">
-          สมัครบัญชีใหม่
-        </button>
-      </form>
+          <div>
+            <label for="reset-confirm-password" class="block text-xs font-medium text-slate-700 mb-1.5">ยืนยันรหัสผ่านใหม่</label>
+            <div class="relative">
+              <i class="ph ph-lock-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input id="reset-confirm-password" type="password" required minlength="8" autocomplete="new-password" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              <button type="button" onclick="toggleInputPassword('reset-confirm-password', 'reset-confirm-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-lg transition">
+                <i id="reset-confirm-eye" class="ph ph-eye text-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="reset-alert" class="hidden items-center gap-2 p-3 rounded-xl text-xs font-medium">
+            <i id="reset-alert-icon" class="ph ph-warning-circle text-base shrink-0"></i>
+            <span id="reset-alert-text"></span>
+          </div>
+
+          <button type="submit" id="reset-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-200 flex items-center justify-center gap-2">
+            <i class="ph ph-check-circle text-lg"></i>
+            บันทึกรหัสผ่านใหม่
+          </button>
+        </form>
+      </div>
 
       <div class="mt-6 pt-5 border-t border-slate-100 text-center">
         <p class="text-[11px] text-slate-400">ข้อมูลการเงินจัดเก็บอย่างปลอดภัยบน Supabase</p>
@@ -120,7 +286,7 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Custom Confirm Modal (Instead of window.confirm) -->
+  <!-- Custom Confirm Modal -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-100">
       <div class="flex items-center gap-3 mb-3">
@@ -141,12 +307,12 @@
   <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-white border-r border-slate-200/80 min-h-screen sticky top-0 h-screen justify-between">
     <div>
       <div class="p-6 flex items-center gap-3 border-b border-slate-100">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
           <i class="ph-fill ph-wallet text-2xl"></i>
         </div>
-        <div>
-          <h1 class="font-bold text-slate-900 text-base leading-tight">กระเป๋าเงินของฉัน</h1>
-          <p class="text-xs text-slate-500">การเงิน & พอร์ตลงทุนส่วนตัว</p>
+        <div class="min-w-0">
+          <h1 class="font-bold text-slate-900 text-base leading-tight truncate">กระเป๋าเงินของฉัน</h1>
+          <p id="sidebar-user-name" class="text-xs text-indigo-600 font-medium truncate">ผู้ใช้งาน</p>
         </div>
       </div>
 
@@ -174,10 +340,10 @@
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> บันทึกอัตโนมัติ
           </span>
         </div>
-        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">ข้อมูลซิงก์กับฐานข้อมูล Supabase</p>
+        <p id="sidebar-user-email" class="text-[11px] text-slate-400 truncate mb-3">ซิงก์กับ Supabase</p>
         <div class="space-y-2">
           <button onclick="confirmResetData()" class="w-full py-2 px-3 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition flex items-center justify-center gap-1.5">
-            <i class="ph ph-arrow-counter-clockwise"></i> รีเซ็ตเป็นข้อมูลตัวอย่าง
+            <i class="ph ph-arrow-counter-clockwise"></i> รีเซ็ตข้อมูลเริ่มต้น
           </button>
           <button onclick="handleLogout()" class="w-full py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition flex items-center justify-center gap-1.5 shadow-sm">
             <i class="ph ph-sign-out text-sm"></i> ออกจากระบบ
@@ -189,16 +355,16 @@
 
   <!-- Mobile Header -->
   <header class="md:hidden bg-white border-b border-slate-200/80 sticky top-0 z-30 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
         <i class="ph-fill ph-wallet text-xl"></i>
       </div>
-      <div>
-        <h1 class="font-bold text-slate-900 text-sm leading-tight">กระเป๋าเงินของฉัน</h1>
-        <p class="text-[11px] text-slate-500">การเงิน & พอร์ตลงทุนส่วนตัว</p>
+      <div class="min-w-0">
+        <h1 class="font-bold text-slate-900 text-sm leading-tight truncate">กระเป๋าเงินของฉัน</h1>
+        <p id="mobile-user-name" class="text-[11px] text-indigo-600 font-medium truncate">ผู้ใช้งาน</p>
       </div>
     </div>
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1.5 shrink-0">
       <button onclick="switchPage('transactions')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium flex items-center gap-1 shadow-sm">
         <i class="ph ph-plus-bold"></i> บันทึก
       </button>
@@ -215,7 +381,7 @@
     <section id="page-dashboard" class="tab-fade space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">ภาพรวมการเงิน (Dashboard)</h2>
+          <h2 id="dashboard-greeting" class="text-2xl font-bold text-slate-900">ภาพรวมการเงิน (Dashboard)</h2>
           <p class="text-sm text-slate-500" id="current-month-label">สรุปยอดทรัพย์สิน รายรับ-รายจ่าย และพอร์ตการลงทุน</p>
         </div>
         <button onclick="switchPage('transactions')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition shadow-sm shadow-indigo-200">
@@ -281,9 +447,7 @@
           </h3>
           <button onclick="switchPage('settings')" class="text-xs font-medium text-indigo-600 hover:text-indigo-700">จัดการบัญชี →</button>
         </div>
-        <div id="dashboard-accounts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="dashboard-accounts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
 
       <!-- Investment Portfolio Grid -->
@@ -295,9 +459,7 @@
           </h3>
           <button onclick="switchPage('transactions'); setTxType('invest');" class="text-xs font-medium text-violet-600 hover:text-violet-700">+ ซื้อ/ขาย/ปันผล</button>
         </div>
-        <div id="dashboard-investments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="dashboard-investments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
 
       <!-- Charts Row -->
@@ -342,9 +504,7 @@
                 <th class="pb-3 font-medium text-right">จำนวนเงิน</th>
               </tr>
             </thead>
-            <tbody id="recent-transactions-body" class="divide-y divide-slate-100">
-              <!-- Rendered by JS -->
-            </tbody>
+            <tbody id="recent-transactions-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -359,7 +519,6 @@
 
       <!-- Transaction Entry Card -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
-        <!-- 5 Transaction Type Tabs -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-6" id="tx-type-tabs">
           <button type="button" onclick="setTxType('income')" data-txtype="income" class="tx-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border flex items-center justify-center gap-1.5 transition">
             <i class="ph ph-arrow-down-left text-base"></i> รายรับ
@@ -379,10 +538,7 @@
         </div>
 
         <form id="tx-form" onsubmit="handleTxSubmit(event)" class="space-y-4">
-          <!-- Dynamic Fields Container -->
-          <div id="tx-dynamic-fields" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Rendered dynamically based on txType -->
-          </div>
+          <div id="tx-dynamic-fields" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
@@ -413,12 +569,10 @@
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <h3 class="text-base font-semibold text-slate-900">ประวัติธุรกรรมทั้งหมด</h3>
           <div class="flex flex-col sm:flex-row gap-2.5">
-            <!-- Search -->
             <div class="relative">
               <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
               <input id="tx-search" type="text" oninput="renderTransactionsTable()" placeholder="ค้นหาหมายเหตุ, หมวดหมู่, บัญชี..." class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
             </div>
-            <!-- Filter -->
             <select id="tx-filter" onchange="renderTransactionsTable()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
               <option value="all">ทั้งหมด</option>
               <option value="income">รายรับ</option>
@@ -442,9 +596,7 @@
                 <th class="pb-3 font-medium text-center w-16">ลบ</th>
               </tr>
             </thead>
-            <tbody id="transactions-table-body" class="divide-y divide-slate-100">
-              <!-- Rendered by JS -->
-            </tbody>
+            <tbody id="transactions-table-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
         <p id="tx-table-empty" class="hidden text-center text-sm text-slate-400 py-8">ไม่พบรายการที่ตรงกับเงื่อนไข</p>
@@ -474,9 +626,7 @@
             <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">เพิ่ม</button>
           </form>
 
-          <div id="settings-accounts-list" class="space-y-2 max-h-96 overflow-y-auto pr-1">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="settings-accounts-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
         </div>
 
         <!-- Investment Assets Management -->
@@ -494,9 +644,7 @@
             <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 transition">เพิ่ม</button>
           </form>
 
-          <div id="settings-invest-list" class="space-y-2 max-h-96 overflow-y-auto pr-1">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="settings-invest-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
         </div>
 
         <!-- Income Categories -->
@@ -508,9 +656,7 @@
             <input id="new-income-cat" type="text" required placeholder="เพิ่มหมวดหมู่รายรับ..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
             <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 transition">เพิ่ม</button>
           </form>
-          <div id="settings-income-cats" class="flex flex-wrap gap-2">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="settings-income-cats" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- Expense Categories -->
@@ -522,9 +668,7 @@
             <input id="new-expense-cat" type="text" required placeholder="เพิ่มหมวดหมู่รายจ่าย..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20" />
             <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700 transition">เพิ่ม</button>
           </form>
-          <div id="settings-expense-cats" class="flex flex-wrap gap-2">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="settings-expense-cats" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
     </section>
@@ -556,110 +700,56 @@
       SUPABASE_PUBLISHABLE_KEY
     );
 
-    const STORAGE_KEY = 'mywealth_th_data_v1';
     let currentUser = null;
+    let isRecoveryMode = false;
     let saveQueue = Promise.resolve();
 
-    function showLoginScreen(show) {
-      const loginScreen = document.getElementById('login-screen');
+    function showAuthScreen(show, view = 'login') {
+      const authScreen = document.getElementById('auth-screen');
       if (show) {
-        loginScreen.classList.remove('hidden');
-        loginScreen.classList.add('flex');
+        authScreen.classList.remove('hidden');
+        authScreen.classList.add('flex');
+        switchAuthView(view);
       } else {
-        loginScreen.classList.add('hidden');
-        loginScreen.classList.remove('flex');
+        authScreen.classList.add('hidden');
+        authScreen.classList.remove('flex');
       }
     }
 
-    async function checkAuth() {
-      const { data: { session }, error } = await supabaseClient.auth.getSession();
-      if (error) console.error('ตรวจสอบ session ไม่สำเร็จ:', error);
-      currentUser = session?.user || null;
-      showLoginScreen(!currentUser);
-      if (currentUser) {
-        await loadUserData();
-        renderAll();
-      }
+    function switchAuthView(view) {
+      const views = ['login', 'register', 'forgot', 'reset'];
+      views.forEach(v => {
+        const el = document.getElementById(`auth-view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+        const alertEl = document.getElementById(`${v}-alert`);
+        if (alertEl) {
+          alertEl.classList.add('hidden');
+          alertEl.classList.remove('flex');
+        }
+      });
     }
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-username').value.trim();
-      const password = document.getElementById('login-password').value;
-      const errorEl = document.getElementById('login-error');
-      const errorText = document.getElementById('login-error-text');
+    function setAuthAlert(prefix, message, type = 'error') {
+      const box = document.getElementById(`${prefix}-alert`);
+      const icon = document.getElementById(`${prefix}-alert-icon`);
+      const text = document.getElementById(`${prefix}-alert-text`);
+      if (!box || !text) return;
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) {
-        errorText.textContent = error.message === 'Invalid login credentials'
-          ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง'
-          : 'เข้าสู่ระบบไม่สำเร็จ: ' + error.message;
-        errorEl.classList.remove('hidden');
-        errorEl.classList.add('flex');
-        return;
+      box.className = 'flex items-center gap-2 p-3 rounded-xl text-xs font-medium border ' + (
+        type === 'success'
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+          : 'bg-rose-50 border-rose-200 text-rose-600'
+      );
+      if (icon) {
+        icon.className = `ph ${type === 'success' ? 'ph-check-circle' : 'ph-warning-circle'} text-base shrink-0`;
       }
-
-      currentUser = data.user;
-      errorEl.classList.add('hidden');
-      errorEl.classList.remove('flex');
-      await loadUserData();
-      showLoginScreen(false);
-      switchPage('dashboard');
-      renderAll();
-      showToast('เข้าสู่ระบบเรียบร้อย ยินดีต้อนรับครับ');
+      text.textContent = message;
     }
 
-    async function handleSignUp() {
-      const email = document.getElementById('login-username').value.trim();
-      const password = document.getElementById('login-password').value;
-      const errorEl = document.getElementById('login-error');
-      const errorText = document.getElementById('login-error-text');
-
-      if (!email || !password) {
-        errorText.textContent = 'กรุณากรอกอีเมลและรหัสผ่านก่อนสมัครสมาชิก';
-        errorEl.classList.remove('hidden');
-        errorEl.classList.add('flex');
-        return;
-      }
-      if (password.length < 8) {
-        errorText.textContent = 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร';
-        errorEl.classList.remove('hidden');
-        errorEl.classList.add('flex');
-        return;
-      }
-
-      const { data, error } = await supabaseClient.auth.signUp({ email, password });
-      if (error) {
-        errorText.textContent = 'สมัครสมาชิกไม่สำเร็จ: ' + error.message;
-        errorEl.classList.remove('hidden');
-        errorEl.classList.add('flex');
-        return;
-      }
-
-      if (data.session && data.user) {
-        currentUser = data.user;
-        await loadUserData();
-        showLoginScreen(false);
-        renderAll();
-        showToast('สมัครสมาชิกและเข้าสู่ระบบสำเร็จ');
-      } else {
-        errorText.textContent = 'สมัครสมาชิกสำเร็จ กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี แล้วจึงเข้าสู่ระบบ';
-        errorEl.classList.remove('hidden');
-        errorEl.classList.add('flex');
-      }
-    }
-
-    async function handleLogout() {
-      await supabaseClient.auth.signOut();
-      currentUser = null;
-      document.getElementById('login-password').value = '';
-      showLoginScreen(true);
-      showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
-    }
-
-    function togglePasswordVisibility() {
-      const input = document.getElementById('login-password');
-      const eye = document.getElementById('login-password-eye');
+    function toggleInputPassword(inputId, eyeId) {
+      const input = document.getElementById(inputId);
+      const eye = document.getElementById(eyeId);
+      if (!input || !eye) return;
       if (input.type === 'password') {
         input.type = 'text';
         eye.classList.replace('ph-eye', 'ph-eye-slash');
@@ -669,26 +759,237 @@
       }
     }
 
-    function getDefaultData() {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const prevMonthDate = new Date(yyyy, today.getMonth() - 1, 25);
-      const pY = prevMonthDate.getFullYear();
-      const pM = String(prevMonthDate.getMonth() + 1).padStart(2, '0');
+    function updateUserProfileUI() {
+      if (!currentUser) return;
+      const displayName =
+        currentUser.user_metadata?.display_name ||
+        currentUser.email?.split('@')[0] ||
+        'ผู้ใช้งาน';
 
+      const sidebarName = document.getElementById('sidebar-user-name');
+      const mobileName = document.getElementById('mobile-user-name');
+      const sidebarEmail = document.getElementById('sidebar-user-email');
+      const greeting = document.getElementById('dashboard-greeting');
+
+      if (sidebarName) sidebarName.textContent = displayName;
+      if (mobileName) mobileName.textContent = displayName;
+      if (sidebarEmail) sidebarEmail.textContent = currentUser.email || 'ซิงก์กับ Supabase';
+      if (greeting) greeting.textContent = `สวัสดี, ${displayName}`;
+    }
+
+    async function checkAuth() {
+      // ตรวจสอบกรณีเปิดลิงก์ recovery จากอีเมล
+      const hashParams = new URLSearchParams(window.location.hash.substring(1));
+      const queryParams = new URLSearchParams(window.location.search);
+      if (hashParams.get('type') === 'recovery' || queryParams.get('type') === 'recovery') {
+        isRecoveryMode = true;
+        showAuthScreen(true, 'reset');
+        return;
+      }
+
+      const { data: { session }, error } = await supabaseClient.auth.getSession();
+      if (error) console.error('ตรวจสอบ session ไม่สำเร็จ:', error);
+      currentUser = session?.user || null;
+
+      if (currentUser && !isRecoveryMode) {
+        updateUserProfileUI();
+        showAuthScreen(false);
+        await loadUserData();
+        renderAll();
+      } else {
+        showAuthScreen(true, isRecoveryMode ? 'reset' : 'login');
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('login-submit-btn');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.classList.remove('opacity-70');
+
+      if (error) {
+        const msg = error.message === 'Invalid login credentials'
+          ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง'
+          : error.message === 'Email not confirmed'
+          ? 'กรุณายืนยันอีเมลในกล่องจดหมายก่อนเข้าสู่ระบบ'
+          : 'เข้าสู่ระบบไม่สำเร็จ: ' + error.message;
+        setAuthAlert('login', msg, 'error');
+        return;
+      }
+
+      currentUser = data.user;
+      updateUserProfileUI();
+      await loadUserData();
+      showAuthScreen(false);
+      switchPage('dashboard');
+      renderAll();
+      showToast('เข้าสู่ระบบเรียบร้อย ยินดีต้อนรับครับ');
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const displayName = document.getElementById('reg-display-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+      const btn = document.getElementById('register-submit-btn');
+
+      if (!displayName) {
+        setAuthAlert('register', 'กรุณากรอกชื่อที่ใช้แสดงในเว็บ', 'error');
+        return;
+      }
+      if (password.length < 8) {
+        setAuthAlert('register', 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร', 'error');
+        return;
+      }
+      if (password !== confirmPassword) {
+        setAuthAlert('register', 'รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: displayName
+          }
+        }
+      });
+
+      btn.disabled = false;
+      btn.classList.remove('opacity-70');
+
+      if (error) {
+        setAuthAlert('register', 'สมัครสมาชิกไม่สำเร็จ: ' + error.message, 'error');
+        return;
+      }
+
+      if (data.session && data.user) {
+        currentUser = data.user;
+        updateUserProfileUI();
+        await loadUserData();
+        document.getElementById('register-form').reset();
+        showAuthScreen(false);
+        switchPage('dashboard');
+        renderAll();
+        showToast(`ยินดีต้อนรับคุณ ${displayName}`);
+      } else {
+        document.getElementById('register-form').reset();
+        setAuthAlert('register', 'สมัครสมาชิกสำเร็จ! กรุณาตรวจสอบอีเมลเพื่อกดยืนยันบัญชี แล้วจึงเข้าสู่ระบบ', 'success');
+      }
+    }
+
+    async function handleForgotPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim();
+      const btn = document.getElementById('forgot-submit-btn');
+
+      if (!email) {
+        setAuthAlert('forgot', 'กรุณากรอกอีเมลของคุณ', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+
+      // ส่งลิงก์กลับมาที่ URL ปัจจุบันของเว็บ
+      const redirectUrl = window.location.origin + window.location.pathname;
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectUrl
+      });
+
+      btn.disabled = false;
+      btn.classList.remove('opacity-70');
+
+      if (error) {
+        setAuthAlert('forgot', 'ส่งอีเมลไม่สำเร็จ: ' + error.message, 'error');
+        return;
+      }
+
+      setAuthAlert(
+        'forgot',
+        'ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลของคุณแล้ว กรุณาตรวจสอบกล่องจดหมาย (หรือโฟลเดอร์ Spam)',
+        'success'
+      );
+    }
+
+    async function handleResetPassword(e) {
+      e.preventDefault();
+      const newPassword = document.getElementById('reset-new-password').value;
+      const confirmPassword = document.getElementById('reset-confirm-password').value;
+      const btn = document.getElementById('reset-submit-btn');
+
+      if (newPassword.length < 8) {
+        setAuthAlert('reset', 'รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัวอักษร', 'error');
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        setAuthAlert('reset', 'รหัสผ่านใหม่และยืนยันรหัสผ่านไม่ตรงกัน', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+
+      const { data, error } = await supabaseClient.auth.updateUser({
+        password: newPassword
+      });
+
+      btn.disabled = false;
+      btn.classList.remove('opacity-70');
+
+      if (error) {
+        setAuthAlert('reset', 'เปลี่ยนรหัสผ่านไม่สำเร็จ: ' + error.message, 'error');
+        return;
+      }
+
+      isRecoveryMode = false;
+      // ล้าง hash/query ที่ติดมากับลิงก์ recovery
+      window.history.replaceState({}, document.title, window.location.pathname);
+      document.getElementById('reset-form').reset();
+
+      if (data?.user) {
+        currentUser = data.user;
+        updateUserProfileUI();
+        await loadUserData();
+        showAuthScreen(false);
+        switchPage('dashboard');
+        renderAll();
+        showToast('เปลี่ยนรหัสผ่านใหม่เรียบร้อยแล้ว');
+      } else {
+        switchAuthView('login');
+        setAuthAlert('login', 'เปลี่ยนรหัสผ่านสำเร็จ กรุณาเข้าสู่ระบบด้วยรหัสผ่านใหม่', 'success');
+      }
+    }
+
+    async function handleLogout() {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      isRecoveryMode = false;
+      document.getElementById('login-password').value = '';
+      showAuthScreen(true, 'login');
+      showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+    }
+
+    function getDefaultData() {
       return {
         accounts: [
-          { id: 'acc_kbank_422', name: 'KBank-422', type: 'bank', initialBalance: 0, color: '#138f2d' },
-          { id: 'acc_kbank_251', name: 'KBank-251', type: 'bank', initialBalance: 0, color: '#16a34a' },
-          { id: 'acc_kbank_577', name: 'KBank-577', type: 'bank', initialBalance: 0, color: '#15803d' },
-          { id: 'acc_scb', name: 'SCB', type: 'bank', initialBalance: 0, color: '#4e2e7f' },
-          { id: 'acc_ktb', name: 'KTB', type: 'bank', initialBalance: 0, color: '#00a3e0' },
-          { id: 'acc_cash', name: 'เงินสด', type: 'cash', initialBalance: 0, color: '#d97706' }
+
         ],
         investments: [
-          { id: 'inv_jepi', name: 'หุ้น-JEPI', initialValue: 0, color: '#7c3aed' },
-          { id: 'inv_ant', name: 'หุ้น-ANT', initialValue: 0, color: '#2563eb' }
+
         ],
         categories: {
           income: ['เงินเดือน', 'รายได้เสริม', 'เงินปันผล', 'รางวัล'],
@@ -736,8 +1037,6 @@
         return;
       }
 
-      // สมาชิกใหม่เริ่มต้นด้วยข้อมูลว่างและยอดเงินเป็นศูนย์เสมอ
-      // ไม่ดึง localStorage มาใช้ เพื่อป้องกันข้อมูลของผู้ใช้อื่นในเครื่องเดียวกันปะปน
       appData = getDefaultData();
       await saveData();
       showToast('เริ่มต้นฐานข้อมูลของบัญชีนี้เรียบร้อย');
@@ -823,12 +1122,12 @@
     function confirmResetData() {
       openConfirm(
         'รีเซ็ตข้อมูลทั้งหมด',
-        'ข้อมูลทั้งหมดที่คุณแก้ไขจะถูกแทนที่ด้วยข้อมูลตัวอย่างเริ่มต้น ต้องการดำเนินการต่อหรือไม่?',
+        'ข้อมูลทั้งหมดที่คุณแก้ไขจะถูกแทนที่ด้วยข้อมูลเริ่มต้น ต้องการดำเนินการต่อหรือไม่?',
         () => {
           appData = getDefaultData();
           saveData();
           renderAll();
-          showToast('รีเซ็ตข้อมูลเป็นตัวอย่างเริ่มต้นเรียบร้อย');
+          showToast('รีเซ็ตข้อมูลเป็นค่าเริ่มต้นเรียบร้อย');
         }
       );
     }
@@ -949,7 +1248,6 @@
       document.getElementById('kpi-total-invest').textContent = formatTHB(totalInvest);
       document.getElementById('kpi-invest-count').textContent = `จำนวน ${appData.investments.length} สินทรัพย์`;
 
-      // Render Accounts Grid
       const accGrid = document.getElementById('dashboard-accounts-grid');
       accGrid.innerHTML = appData.accounts.map(acc => {
         const bal = accBalances[acc.id] || 0;
@@ -970,7 +1268,6 @@
         `;
       }).join('');
 
-      // Render Investments Grid
       const invGrid = document.getElementById('dashboard-investments-grid');
       invGrid.innerHTML = appData.investments.map(inv => {
         const val = invValues[inv.id] || 0;
@@ -990,7 +1287,6 @@
         `;
       }).join('');
 
-      // Render Recent Transactions (top 6)
       const recent = [...appData.transactions]
         .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id))
         .slice(0, 6);
@@ -1065,7 +1361,6 @@
           prefix: ''
         };
       }
-      // invest
       const invName = getInvestmentName(tx.investmentId);
       const subMap = { buy: 'ซื้อ', sell: 'ขาย', dividend: 'รับปันผล' };
       const subLabel = subMap[tx.subType] || 'ลงทุน';
@@ -1080,7 +1375,6 @@
     }
 
     function renderCharts() {
-      // 1. Income vs Expense Bar Chart (group by YYYY-MM)
       const monthly = {};
       appData.transactions.forEach(tx => {
         if (!tx.date) return;
@@ -1151,7 +1445,6 @@
         }
       });
 
-      // 2. Expense Category Doughnut Chart
       const catTotals = {};
       appData.transactions.forEach(tx => {
         if (tx.type === 'expense') {
@@ -1428,7 +1721,6 @@
     function renderSettings() {
       const { accBalances, invValues } = calculateBalances();
 
-      // Accounts list
       document.getElementById('settings-account-count').textContent = `${appData.accounts.length} บัญชี`;
       document.getElementById('settings-accounts-list').innerHTML = appData.accounts.map(acc => `
         <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50/60">
@@ -1445,7 +1737,6 @@
         </div>
       `).join('');
 
-      // Investments list
       document.getElementById('settings-invest-count').textContent = `${appData.investments.length} สินทรัพย์`;
       document.getElementById('settings-invest-list').innerHTML = appData.investments.map(inv => `
         <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50/60">
@@ -1462,7 +1753,6 @@
         </div>
       `).join('');
 
-      // Income Categories
       document.getElementById('settings-income-cats').innerHTML = appData.categories.income.map((c, idx) => `
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-100">
           ${c}
@@ -1470,7 +1760,6 @@
         </span>
       `).join('');
 
-      // Expense Categories
       document.getElementById('settings-expense-cats').innerHTML = appData.categories.expense.map((c, idx) => `
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-medium border border-rose-100">
           ${c}
@@ -1572,19 +1861,29 @@
 
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', async () => {
-      showLoginScreen(true);
+      showAuthScreen(true, 'login');
       setTxType('income');
       switchPage('dashboard');
       await checkAuth();
 
-      supabaseClient.auth.onAuthStateChange(async (_event, session) => {
+      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          isRecoveryMode = true;
+          currentUser = session?.user || null;
+          showAuthScreen(true, 'reset');
+          return;
+        }
+
+        if (isRecoveryMode) return;
+
         const wasLoggedIn = !!currentUser;
         currentUser = session?.user || null;
         if (!currentUser) {
-          showLoginScreen(true);
+          showAuthScreen(true, 'login');
         } else if (!wasLoggedIn) {
+          updateUserProfileUI();
           await loadUserData();
-          showLoginScreen(false);
+          showAuthScreen(false);
           renderAll();
         }
       });
