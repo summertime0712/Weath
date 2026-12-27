@@ -232,7 +232,7 @@
         </form>
       </div>
 
-      <!-- 4. RESET PASSWORD VIEW (เปิดอัตโนมัติเมื่อกดลิงก์จากอีเมล) -->
+      <!-- 4. RESET PASSWORD VIEW -->
       <div id="auth-view-reset" class="hidden tab-fade">
         <div class="flex flex-col items-center text-center mb-6">
           <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm mb-3">
@@ -439,6 +439,23 @@
         </div>
       </div>
 
+      <!-- Budget Tracking Section (New) -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <i class="ph ph-target text-rose-600 text-lg"></i>
+              งบประมาณรายจ่ายประจำเดือนนี้
+            </h3>
+            <p id="dashboard-budget-summary" class="text-xs text-slate-500 mt-0.5">ติดตามการใช้จ่ายเทียบกับวงเงินที่กำหนดไว้ในแต่ละหมวดหมู่</p>
+          </div>
+          <button onclick="switchPage('settings')" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 self-start sm:self-auto">
+            กำหนดงบประมาณ →
+          </button>
+        </div>
+        <div id="dashboard-budgets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
       <!-- Accounts Grid -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
@@ -608,7 +625,7 @@
     <section id="page-settings" class="hidden tab-fade space-y-6">
       <div>
         <h2 class="text-2xl font-bold text-slate-900">ตั้งค่าบัญชี & หมวดหมู่</h2>
-        <p class="text-sm text-slate-500">จัดการบัญชีธนาคาร เงินสด สินทรัพย์ลงทุน และหมวดหมู่รายรับ-รายจ่าย</p>
+        <p class="text-sm text-slate-500">จัดการบัญชีธนาคาร เงินสด สินทรัพย์ลงทุน หมวดหมู่ และงบประมาณรายจ่าย</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -618,7 +635,7 @@
             <h3 class="text-base font-semibold text-slate-900 flex items-center gap-2">
               <i class="ph ph-bank text-indigo-600 text-xl"></i> บัญชีธนาคารและเงินสด
             </h3>
-            <span id="settings-account-count" class="text-xs text-slate-400">6 บัญชี</span>
+            <span id="settings-account-count" class="text-xs text-slate-400">0 บัญชี</span>
           </div>
 
           <form onsubmit="addAccount(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -636,7 +653,7 @@
             <h3 class="text-base font-semibold text-slate-900 flex items-center gap-2">
               <i class="ph ph-chart-line-up text-violet-600 text-xl"></i> สินทรัพย์ลงทุน (หุ้น/กองทุน)
             </h3>
-            <span id="settings-invest-count" class="text-xs text-slate-400">2 สินทรัพย์</span>
+            <span id="settings-invest-count" class="text-xs text-slate-400">0 สินทรัพย์</span>
           </div>
 
           <form onsubmit="addInvestment(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -670,6 +687,22 @@
             <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700 transition">เพิ่ม</button>
           </form>
           <div id="settings-expense-cats" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Expense Category Budgets (New) -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <i class="ph ph-target text-rose-600 text-xl"></i> กำหนดงบประมาณรายจ่ายแต่ละหมวดหมู่ (ต่อเดือน)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">ระบุวงเงินสูงสุดต่อเดือน (ใส่ 0 หรือเว้นว่างหากไม่ต้องการจำกัดงบหมวดนั้น)</p>
+            </div>
+            <button type="button" onclick="saveAllBudgets()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition shadow-sm inline-flex items-center gap-1.5 self-start sm:self-auto">
+              <i class="ph ph-floppy-disk text-base"></i> บันทึกงบประมาณทั้งหมด
+            </button>
+          </div>
+          <div id="settings-budgets-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </div>
     </section>
@@ -779,7 +812,6 @@
     }
 
     async function checkAuth() {
-      // ตรวจสอบกรณีเปิดลิงก์ recovery จากอีเมล
       const hashParams = new URLSearchParams(window.location.hash.substring(1));
       const queryParams = new URLSearchParams(window.location.search);
       if (hashParams.get('type') === 'recovery' || queryParams.get('type') === 'recovery') {
@@ -905,7 +937,6 @@
       btn.disabled = true;
       btn.classList.add('opacity-70');
 
-      // ส่งลิงก์กลับมาที่ URL ปัจจุบันของเว็บ
       const redirectUrl = window.location.origin + window.location.pathname;
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
         redirectTo: redirectUrl
@@ -957,7 +988,6 @@
       }
 
       isRecoveryMode = false;
-      // ล้าง hash/query ที่ติดมากับลิงก์ recovery
       window.history.replaceState({}, document.title, window.location.pathname);
       document.getElementById('reset-form').reset();
 
@@ -986,12 +1016,8 @@
 
     function getDefaultData() {
       return {
-        accounts: [
-
-        ],
-        investments: [
-
-        ],
+        accounts: [],
+        investments: [],
         categories: {
           income: ['เงินเดือน', 'รายได้เสริม', 'เงินปันผล', 'รางวัล'],
           expense: [
@@ -1007,6 +1033,7 @@
             'YouTube'
           ]
         },
+        budgets: {},
         transactions: []
       };
     }
@@ -1034,7 +1061,15 @@
       }
 
       if (data?.data) {
-        appData = data.data;
+        appData = {
+          ...getDefaultData(),
+          ...data.data,
+          categories: {
+            ...getDefaultData().categories,
+            ...(data.data.categories || {})
+          },
+          budgets: data.data.budgets || {}
+        };
         return;
       }
 
@@ -1235,11 +1270,18 @@
 
       let monthIncome = 0;
       let monthExpense = 0;
+      const monthCatExpense = {};
+
       appData.transactions.forEach(tx => {
         if (tx.date && tx.date.startsWith(currentYM)) {
           if (tx.type === 'income') monthIncome += Number(tx.amount);
           else if (tx.type === 'invest' && tx.subType === 'dividend') monthIncome += Number(tx.amount);
-          else if (tx.type === 'expense') monthExpense += Number(tx.amount);
+          else if (tx.type === 'expense') {
+            const amt = Number(tx.amount);
+            monthExpense += amt;
+            const cat = tx.category || 'อื่นๆ';
+            monthCatExpense[cat] = (monthCatExpense[cat] || 0) + amt;
+          }
         }
       });
 
@@ -1248,6 +1290,8 @@
       document.getElementById('kpi-month-expense').textContent = formatTHB(monthExpense);
       document.getElementById('kpi-total-invest').textContent = formatTHB(totalInvest);
       document.getElementById('kpi-invest-count').textContent = `จำนวน ${appData.investments.length} สินทรัพย์`;
+
+      renderDashboardBudgets(monthCatExpense);
 
       const accGrid = document.getElementById('dashboard-accounts-grid');
       accGrid.innerHTML = appData.accounts.map(acc => {
@@ -1318,6 +1362,74 @@
       }
 
       renderCharts();
+    }
+
+    function renderDashboardBudgets(monthCatExpense) {
+      const grid = document.getElementById('dashboard-budgets-grid');
+      const summaryEl = document.getElementById('dashboard-budget-summary');
+      const budgets = appData.budgets || {};
+
+      const budgetedCats = appData.categories.expense.filter(cat => Number(budgets[cat]) > 0);
+
+      if (budgetedCats.length === 0) {
+        summaryEl.textContent = 'ยังไม่ได้กำหนดงบประมาณรายจ่ายในแต่ละหมวดหมู่';
+        grid.innerHTML = `
+          <div class="col-span-full rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-5 text-center">
+            <p class="text-xs sm:text-sm text-slate-500 mb-2.5">ตั้งวงเงินงบประมาณรายเดือนเพื่อควบคุมค่าใช้จ่ายในแต่ละหมวดหมู่</p>
+            <button onclick="switchPage('settings')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700 transition shadow-sm">
+              <i class="ph ph-sliders-horizontal text-sm"></i> ตั้งค่างบประมาณเลย
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let totalBudget = 0;
+      let totalSpentInBudget = 0;
+
+      grid.innerHTML = budgetedCats.map(cat => {
+        const limit = Number(budgets[cat] || 0);
+        const spent = Number(monthCatExpense[cat] || 0);
+        totalBudget += limit;
+        totalSpentInBudget += spent;
+
+        const pct = limit > 0 ? (spent / limit) * 100 : 0;
+        const barWidth = Math.min(pct, 100);
+        const remaining = limit - spent;
+
+        let barColor = 'bg-emerald-500';
+        let badgeClass = 'bg-emerald-50 text-emerald-700';
+        let statusText = `คงเหลือ ${formatTHB(remaining)}`;
+
+        if (pct > 100) {
+          barColor = 'bg-rose-500';
+          badgeClass = 'bg-rose-50 text-rose-700';
+          statusText = `เกินงบ ${formatTHB(Math.abs(remaining))}`;
+        } else if (pct >= 80) {
+          barColor = 'bg-amber-500';
+          badgeClass = 'bg-amber-50 text-amber-700';
+          statusText = `ใกล้เต็มงบ (เหลือ ${formatTHB(remaining)})`;
+        }
+
+        return `
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/40 p-4 space-y-2.5 hover:bg-white hover:shadow-sm transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm text-slate-800 truncate">${cat}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badgeClass}">${pct.toFixed(0)}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200/80 overflow-hidden">
+              <div class="h-full rounded-full ${barColor} transition-all duration-300" style="width: ${barWidth}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-600 font-medium">${formatTHB(spent)} <span class="text-slate-400 font-normal">/ ${formatTHB(limit)}</span></span>
+              <span class="font-medium ${pct > 100 ? 'text-rose-600' : pct >= 80 ? 'text-amber-600' : 'text-emerald-600'}">${statusText}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const overallPct = totalBudget > 0 ? ((totalSpentInBudget / totalBudget) * 100).toFixed(0) : 0;
+      summaryEl.textContent = `ใช้ไปรวม ${formatTHB(totalSpentInBudget)} จากงบทั้งหมด ${formatTHB(totalBudget)} (${overallPct}%)`;
     }
 
     function getTxDisplayMeta(tx) {
@@ -1767,6 +1879,55 @@
           <button onclick="deleteCategory('expense', ${idx})" class="hover:text-rose-900 transition"><i class="ph ph-x"></i></button>
         </span>
       `).join('');
+
+      renderSettingsBudgets();
+    }
+
+    function renderSettingsBudgets() {
+      const container = document.getElementById('settings-budgets-list');
+      const budgets = appData.budgets || {};
+
+      if (appData.categories.expense.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-4">ยังไม่มีหมวดหมู่รายจ่าย กรุณาเพิ่มหมวดหมู่รายจ่ายด้านบนก่อน</p>`;
+        return;
+      }
+
+      container.innerHTML = appData.categories.expense.map((cat, idx) => {
+        const val = budgets[cat] > 0 ? budgets[cat] : '';
+        return `
+          <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+            <label for="budget-input-${idx}" class="text-xs sm:text-sm font-medium text-slate-700 truncate flex-1">${cat}</label>
+            <div class="relative w-32 sm:w-36 shrink-0">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">฿</span>
+              <input
+                id="budget-input-${idx}"
+                type="number"
+                min="0"
+                step="1"
+                data-budget-cat="${cat.replace(/"/g, '&quot;')}"
+                value="${val}"
+                placeholder="ไม่จำกัด"
+                class="budget-setting-input w-full pl-7 pr-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-right text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveAllBudgets() {
+      if (!appData.budgets) appData.budgets = {};
+      document.querySelectorAll('.budget-setting-input').forEach(input => {
+        const cat = input.dataset.budgetCat;
+        const amount = parseFloat(input.value);
+        if (amount && amount > 0) {
+          appData.budgets[cat] = amount;
+        } else {
+          delete appData.budgets[cat];
+        }
+      });
+      saveData();
+      showToast('บันทึกงบประมาณรายจ่ายเรียบร้อยแล้ว');
     }
 
     function addAccount(e) {
@@ -1847,7 +2008,11 @@
     }
 
     function deleteCategory(type, idx) {
+      const removedCat = appData.categories[type][idx];
       appData.categories[type].splice(idx, 1);
+      if (type === 'expense' && appData.budgets && removedCat) {
+        delete appData.budgets[removedCat];
+      }
       saveData();
       renderSettings();
       showToast('ลบหมวดหมู่เรียบร้อย');
