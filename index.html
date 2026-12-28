@@ -72,9 +72,7 @@
       <!-- 1. LOGIN VIEW -->
       <div id="auth-view-login" class="tab-fade">
         <div class="flex flex-col items-center text-center mb-7">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200 mb-4">
-            <i class="ph-fill ph-wallet text-4xl"></i>
-          </div>
+          <img src="https://i.ibb.co/0py723q9/3c2b72cc-09b0-406b-9ddd-2434a942e1a8-cleaned.png" alt="จดพอดี" class="w-36 h-36 rounded-full object-cover shadow-lg shadow-indigo-200 mb-4" />
           <h1 class="text-2xl font-bold text-slate-900 tracking-tight">จดพอดี</h1>
           <p class="text-xs sm:text-sm text-slate-500 mt-1.5">เข้าสู่ระบบเพื่อจัดการรายรับ-รายจ่ายและพอร์ตการลงทุน</p>
         </div>
@@ -303,16 +301,50 @@
     </div>
   </div>
 
+  <!-- Edit Account / Investment Modal -->
+  <div id="edit-entity-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-100 tab-fade">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div id="edit-entity-icon-wrap" class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+            <i class="ph ph-pencil-simple text-xl"></i>
+          </div>
+          <h3 id="edit-entity-title" class="text-base font-bold text-slate-900">แก้ไขข้อมูล</h3>
+        </div>
+        <button type="button" onclick="closeEditEntityModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveEditEntity(event)" class="space-y-4">
+        <div>
+          <label for="edit-entity-name" class="block text-xs font-medium text-slate-700 mb-1.5">ชื่อรายการ <span class="text-rose-500">*</span></label>
+          <input id="edit-entity-name" type="text" required maxlength="50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1.5">สีประจำรายการ</label>
+          <div id="edit-entity-color-dropdown"></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditEntityModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">ยกเลิก</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm flex items-center gap-1.5">
+            <i class="ph ph-check-circle text-base"></i> บันทึกการแก้ไข
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Sidebar (Desktop) -->
   <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-white border-r border-slate-200/80 min-h-screen sticky top-0 h-screen justify-between">
     <div>
       <div class="p-6 flex items-center gap-3 border-b border-slate-100">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
-          <i class="ph-fill ph-wallet text-2xl"></i>
-        </div>
+        <img src="https://i.ibb.co/0py723q9/3c2b72cc-09b0-406b-9ddd-2434a942e1a8-cleaned.png" alt="จดพอดี" class="w-10 h-10 rounded-full object-cover shadow-md shadow-indigo-200 shrink-0" />
         <div class="min-w-0">
           <h1 class="font-bold text-slate-900 text-base leading-tight truncate">จดพอดี</h1>
-          <h1 class="font text-slate-900 text-base leading-tight truncate">บันทึกรายรับ-รายจ่าย</h1>
+          <p class="text-xs text-slate-500 truncate">บันทึกรายรับ-รายจ่าย</p>
           <p id="sidebar-user-name" class="text-xs text-indigo-600 font-medium truncate">ผู้ใช้งาน</p>
         </div>
       </div>
@@ -325,6 +357,10 @@
         <button onclick="switchPage('transactions')" data-nav="transactions" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
           <i class="ph ph-swap text-xl"></i>
           <span>บันทึกรายการ</span>
+        </button>
+        <button onclick="switchPage('calendar')" data-nav="calendar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+          <i class="ph ph-calendar-dots text-xl"></i>
+          <span>ปฏิทิน (Calendar)</span>
         </button>
         <button onclick="switchPage('settings')" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
           <i class="ph ph-gear-six text-xl"></i>
@@ -357,9 +393,7 @@
   <!-- Mobile Header -->
   <header class="md:hidden bg-white border-b border-slate-200/80 sticky top-0 z-30 px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
-        <i class="ph-fill ph-wallet text-xl"></i>
-      </div>
+      <img src="https://i.ibb.co/0py723q9/3c2b72cc-09b0-406b-9ddd-2434a942e1a8-cleaned.png" alt="จดพอดี" class="w-9 h-9 rounded-full object-cover shadow-sm shrink-0" />
       <div class="min-w-0">
         <h1 class="font-bold text-slate-900 text-sm leading-tight truncate">จดพอดี</h1>
         <p id="mobile-user-name" class="text-[11px] text-indigo-600 font-medium truncate">ผู้ใช้งาน</p>
@@ -380,15 +414,36 @@
 
     <!-- ==================== PAGE 1: DASHBOARD ==================== -->
     <section id="page-dashboard" class="tab-fade space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <h2 id="dashboard-greeting" class="text-2xl font-bold text-slate-900">ภาพรวมการเงิน (Dashboard)</h2>
           <p class="text-sm text-slate-500" id="current-month-label">สรุปยอดทรัพย์สิน รายรับ-รายจ่าย และพอร์ตการลงทุน</p>
         </div>
-        <button onclick="switchPage('transactions')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition shadow-sm shadow-indigo-200">
-          <i class="ph ph-plus-circle text-lg"></i>
-          บันทึกรายการใหม่
-        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Cycle Navigator -->
+          <div class="inline-flex items-center bg-white border border-slate-200/90 rounded-xl p-1 shadow-sm">
+            <button type="button" onclick="shiftDashboardCycle(-1)" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition" title="รอบเดือนก่อนหน้า">
+              <i class="ph ph-caret-left text-base"></i>
+            </button>
+            <div class="px-2.5 text-center min-w-[165px]">
+              <p id="dashboard-cycle-range" class="text-xs font-semibold text-slate-800">1 - 31 ธ.ค. 2569</p>
+              <p id="dashboard-cycle-badge" class="text-[10px] text-indigo-600 font-medium">รอบปัจจุบัน (เริ่มวันที่ 1)</p>
+            </div>
+            <button type="button" onclick="shiftDashboardCycle(1)" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition" title="รอบเดือนถัดไป">
+              <i class="ph ph-caret-right text-base"></i>
+            </button>
+          </div>
+
+          <button type="button" id="btn-reset-cycle" onclick="resetDashboardCycle()" class="hidden px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-medium hover:bg-indigo-100 transition">
+            รอบปัจจุบัน
+          </button>
+
+          <button onclick="switchPage('transactions')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition shadow-sm shadow-indigo-200">
+            <i class="ph ph-plus-circle text-lg"></i>
+            บันทึกรายการใหม่
+          </button>
+        </div>
       </div>
 
       <!-- KPI Summary Cards -->
@@ -407,24 +462,24 @@
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-medium text-slate-500">รายรับเดือนนี้</span>
+            <span class="text-xs font-medium text-slate-500">รายรับรอบนี้</span>
             <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <i class="ph ph-trend-up text-lg"></i>
             </span>
           </div>
           <p id="kpi-month-income" class="text-2xl font-bold text-emerald-600">฿0.00</p>
-          <p class="text-[11px] text-slate-400 mt-1">นับเฉพาะรายการรายรับเดือนปัจจุบัน</p>
+          <p id="kpi-income-sub" class="text-[11px] text-slate-400 mt-1">นับเฉพาะรายรับในรอบที่เลือก</p>
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-medium text-slate-500">รายจ่ายเดือนนี้</span>
+            <span class="text-xs font-medium text-slate-500">รายจ่ายรอบนี้</span>
             <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
               <i class="ph ph-trend-down text-lg"></i>
             </span>
           </div>
           <p id="kpi-month-expense" class="text-2xl font-bold text-rose-600">฿0.00</p>
-          <p class="text-[11px] text-slate-400 mt-1">นับเฉพาะรายการรายจ่ายเดือนปัจจุบัน</p>
+          <p id="kpi-expense-sub" class="text-[11px] text-slate-400 mt-1">นับเฉพาะรายจ่ายในรอบที่เลือก</p>
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
@@ -435,22 +490,22 @@
             </span>
           </div>
           <p id="kpi-total-invest" class="text-2xl font-bold text-violet-600">฿0.00</p>
-          <p id="kpi-invest-count" class="text-[11px] text-slate-400 mt-1">จำนวน 2 สินทรัพย์</p>
+          <p id="kpi-invest-count" class="text-[11px] text-slate-400 mt-1">จำนวน 0 สินทรัพย์</p>
         </div>
       </div>
 
-      <!-- Budget Tracking Section (New) -->
+      <!-- Budget Tracking Section -->
       <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h3 class="text-base font-semibold text-slate-900 flex items-center gap-2">
               <i class="ph ph-target text-rose-600 text-lg"></i>
-              งบประมาณรายจ่ายประจำเดือนนี้
+              งบประมาณรายจ่ายประจำรอบนี้
             </h3>
             <p id="dashboard-budget-summary" class="text-xs text-slate-500 mt-0.5">ติดตามการใช้จ่ายเทียบกับวงเงินที่กำหนดไว้ในแต่ละหมวดหมู่</p>
           </div>
           <button onclick="switchPage('settings')" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 self-start sm:self-auto">
-            กำหนดงบประมาณ →
+            กำหนดงบประมาณ & รอบเดือน →
           </button>
         </div>
         <div id="dashboard-budgets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -485,8 +540,8 @@
         <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-base font-semibold text-slate-900">เปรียบเทียบรายรับ - รายจ่าย</h3>
-              <p class="text-xs text-slate-500">สรุปยอดรวมรายรับเทียบกับรายจ่ายรายเดือน</p>
+              <h3 class="text-base font-semibold text-slate-900">เปรียบเทียบรายรับ - รายจ่าย (รายรอบ)</h3>
+              <p class="text-xs text-slate-500">สรุปยอดรวมรายรับเทียบกับรายจ่ายตามรอบเดือนที่ตั้งไว้</p>
             </div>
           </div>
           <div class="relative h-64 w-full">
@@ -496,20 +551,20 @@
 
         <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <div class="mb-4">
-            <h3 class="text-base font-semibold text-slate-900">สัดส่วนรายจ่ายตามหมวดหมู่</h3>
-            <p class="text-xs text-slate-500">วิเคราะห์ค่าใช้จ่ายทั้งหมดแยกตามหมวดหมู่</p>
+            <h3 class="text-base font-semibold text-slate-900">สัดส่วนรายจ่ายรอบนี้ตามหมวดหมู่</h3>
+            <p class="text-xs text-slate-500">วิเคราะห์ค่าใช้จ่ายในรอบเดือนที่เลือกแยกตามหมวดหมู่</p>
           </div>
           <div class="relative h-64 w-full flex items-center justify-center">
             <canvas id="expenseCategoryChart"></canvas>
-            <p id="expense-chart-empty" class="hidden text-xs text-slate-400">ยังไม่มีข้อมูลรายจ่าย</p>
+            <p id="expense-chart-empty" class="hidden text-xs text-slate-400">ยังไม่มีข้อมูลรายจ่ายในรอบนี้</p>
           </div>
         </div>
       </div>
 
-      <!-- Recent Transactions -->
+      <!-- Recent Transactions in Selected Cycle -->
       <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-base font-semibold text-slate-900">รายการเคลื่อนไหวล่าสุด</h3>
+          <h3 class="text-base font-semibold text-slate-900">รายการเคลื่อนไหวในรอบนี้</h3>
           <button onclick="switchPage('transactions')" class="text-xs font-medium text-indigo-600 hover:text-indigo-700">ดูทั้งหมด →</button>
         </div>
         <div class="overflow-x-auto">
@@ -621,11 +676,122 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 3: SETTINGS ==================== -->
+    <!-- ==================== PAGE 3: CALENDAR ==================== -->
+    <section id="page-calendar" class="hidden tab-fade space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">ปฏิทินรายรับ-รายจ่าย (Calendar)</h2>
+          <p class="text-sm text-slate-500">คลิกเลือกวันที่บนปฏิทินเพื่อดูรายการทั้งหมดของวันนั้น</p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <div class="inline-flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
+            <button type="button" onclick="shiftCalendarMonth(-1)" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition" title="เดือนก่อนหน้า">
+              <i class="ph ph-caret-left text-base"></i>
+            </button>
+            <span id="calendar-month-title" class="px-3 text-xs sm:text-sm font-semibold text-slate-800 min-w-[140px] text-center">ธันวาคม 2569</span>
+            <button type="button" onclick="shiftCalendarMonth(1)" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition" title="เดือนถัดไป">
+              <i class="ph ph-caret-right text-base"></i>
+            </button>
+          </div>
+          <button type="button" onclick="goCalendarToday()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition shadow-sm">
+            วันนี้
+          </button>
+        </div>
+      </div>
+
+      <!-- Month Summary Strip -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <p class="text-[11px] sm:text-xs text-slate-500">รายรับรวมในเดือนปฏิทิน</p>
+          <p id="cal-month-income" class="text-base sm:text-xl font-bold text-emerald-600 mt-1">฿0.00</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <p class="text-[11px] sm:text-xs text-slate-500">รายจ่ายรวมในเดือนปฏิทิน</p>
+          <p id="cal-month-expense" class="text-base sm:text-xl font-bold text-rose-600 mt-1">฿0.00</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <p class="text-[11px] sm:text-xs text-slate-500">คงเหลือสุทธิในเดือน</p>
+          <p id="cal-month-net" class="text-base sm:text-xl font-bold text-slate-900 mt-1">฿0.00</p>
+        </div>
+      </div>
+
+      <!-- Calendar Grid & Selected Day Detail -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Calendar Grid -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+          <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-slate-400 pb-2.5 border-b border-slate-100">
+            <div class="text-rose-500">อา.</div>
+            <div>จ.</div>
+            <div>อ.</div>
+            <div>พ.</div>
+            <div>พฤ.</div>
+            <div>ศ.</div>
+            <div class="text-indigo-500">ส.</div>
+          </div>
+          <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 pt-2.5"></div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> มีรายรับ</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span> มีรายจ่าย</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span> โอน / ฝาก-ถอน / ลงทุน</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border border-indigo-400 bg-indigo-50"></span> วันเริ่มรอบเดือน</span>
+          </div>
+        </div>
+
+        <!-- Selected Day Transactions Panel -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <p class="text-[11px] font-medium text-indigo-600">รายการประจำวันที่เลือก</p>
+              <h3 id="cal-selected-date-title" class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">-</h3>
+            </div>
+            <button type="button" onclick="quickAddForSelectedDate()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700 transition shadow-sm inline-flex items-center gap-1 shrink-0">
+              <i class="ph ph-plus-bold"></i> เพิ่มรายการวันนี้
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+              <p class="text-[11px] text-emerald-700">รายรับวันนี้</p>
+              <p id="cal-day-income" class="text-sm sm:text-base font-bold text-emerald-700 mt-0.5">฿0.00</p>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+              <p class="text-[11px] text-rose-700">รายจ่ายวันนี้</p>
+              <p id="cal-day-expense" class="text-sm sm:text-base font-bold text-rose-700 mt-0.5">฿0.00</p>
+            </div>
+          </div>
+
+          <div id="cal-day-tx-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: SETTINGS ==================== -->
     <section id="page-settings" class="hidden tab-fade space-y-6">
       <div>
         <h2 class="text-2xl font-bold text-slate-900">ตั้งค่าบัญชี & หมวดหมู่</h2>
-        <p class="text-sm text-slate-500">จัดการบัญชีธนาคาร เงินสด สินทรัพย์ลงทุน หมวดหมู่ และงบประมาณรายจ่าย</p>
+        <p class="text-sm text-slate-500">จัดการรอบเดือน บัญชีธนาคาร เงินสด สินทรัพย์ลงทุน หมวดหมู่ และงบประมาณรายจ่าย</p>
+      </div>
+
+      <!-- Billing Cycle Setting Card -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1">
+            <h3 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <i class="ph ph-calendar-check text-indigo-600 text-xl"></i> ตั้งค่ารอบเดือน (Billing Cycle)
+            </h3>
+            <p class="text-xs text-slate-500">กำหนดวันที่เริ่มต้นของรอบบัญชีรายเดือน เช่น วันที่ 1 (1–สิ้นเดือน) หรือวันที่ 25 (25–24 ของเดือนถัดไป)</p>
+            <p id="cycle-setting-preview" class="text-xs font-medium text-indigo-600 pt-1">ตัวอย่างรอบปัจจุบัน: -</p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <label for="setting-cycle-day" class="text-xs font-medium text-slate-700">วันเริ่มรอบ:</label>
+            <select id="setting-cycle-day" onchange="updateCyclePreview()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+            <button type="button" onclick="saveCycleSetting()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition shadow-sm">
+              บันทึกรอบเดือน
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -638,10 +804,15 @@
             <span id="settings-account-count" class="text-xs text-slate-400">0 บัญชี</span>
           </div>
 
-          <form onsubmit="addAccount(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-            <input id="new-account-name" type="text" required placeholder="ชื่อบัญชี เช่น SCB-ใหม่" class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
-            <input id="new-account-balance" type="number" step="0.01" placeholder="ยอดเริ่มต้น" value="0" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
-            <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">เพิ่ม</button>
+          <form onsubmit="addAccount(event)" class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input id="new-account-name" type="text" required placeholder="ชื่อบัญชี เช่น SCB-ใหม่, เงินสด" class="sm:col-span-7 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              <input id="new-account-balance" type="number" step="0.01" placeholder="ยอดเริ่มต้น" value="0" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="new-account-color-dropdown" class="flex-1"></div>
+              <button type="submit" class="py-2 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition shrink-0">เพิ่มบัญชี</button>
+            </div>
           </form>
 
           <div id="settings-accounts-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
@@ -656,10 +827,15 @@
             <span id="settings-invest-count" class="text-xs text-slate-400">0 สินทรัพย์</span>
           </div>
 
-          <form onsubmit="addInvestment(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-            <input id="new-invest-name" type="text" required placeholder="ชื่อสินทรัพย์ เช่น หุ้น-VOO" class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20" />
-            <input id="new-invest-value" type="number" step="0.01" placeholder="มูลค่าเริ่มต้น" value="0" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20" />
-            <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 transition">เพิ่ม</button>
+          <form onsubmit="addInvestment(event)" class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input id="new-invest-name" type="text" required placeholder="ชื่อสินทรัพย์ เช่น หุ้น-VOO, JEPI" class="sm:col-span-7 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20" />
+              <input id="new-invest-value" type="number" step="0.01" placeholder="มูลค่าเริ่มต้น" value="0" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20" />
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="new-invest-color-dropdown" class="flex-1"></div>
+              <button type="submit" class="py-2 px-4 rounded-xl bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 transition shrink-0">เพิ่มสินทรัพย์</button>
+            </div>
           </form>
 
           <div id="settings-invest-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
@@ -689,14 +865,14 @@
           <div id="settings-expense-cats" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Expense Category Budgets (New) -->
+        <!-- Expense Category Budgets -->
         <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h3 class="text-base font-semibold text-slate-900 flex items-center gap-2">
-                <i class="ph ph-target text-rose-600 text-xl"></i> กำหนดงบประมาณรายจ่ายแต่ละหมวดหมู่ (ต่อเดือน)
+                <i class="ph ph-target text-rose-600 text-xl"></i> กำหนดงบประมาณรายจ่ายแต่ละหมวดหมู่ (ต่อรอบเดือน)
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">ระบุวงเงินสูงสุดต่อเดือน (ใส่ 0 หรือเว้นว่างหากไม่ต้องการจำกัดงบหมวดนั้น)</p>
+              <p class="text-xs text-slate-500 mt-0.5">ระบุวงเงินสูงสุดต่อรอบเดือน (ใส่ 0 หรือเว้นว่างหากไม่ต้องการจำกัดงบหมวดนั้น)</p>
             </div>
             <button type="button" onclick="saveAllBudgets()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition shadow-sm inline-flex items-center gap-1.5 self-start sm:self-auto">
               <i class="ph ph-floppy-disk text-base"></i> บันทึกงบประมาณทั้งหมด
@@ -711,15 +887,19 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200/80 z-30 flex items-center justify-around py-2 px-1 shadow-lg">
-    <button onclick="switchPage('dashboard')" data-nav="dashboard" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-4 py-1 rounded-xl text-[11px] font-medium">
+    <button onclick="switchPage('dashboard')" data-nav="dashboard" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium">
       <i class="ph ph-squares-four text-xl"></i>
       <span>ภาพรวม</span>
     </button>
-    <button onclick="switchPage('transactions')" data-nav="transactions" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-4 py-1 rounded-xl text-[11px] font-medium">
+    <button onclick="switchPage('transactions')" data-nav="transactions" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium">
       <i class="ph ph-swap text-xl"></i>
-      <span>บันทึกรายการ</span>
+      <span>บันทึก</span>
     </button>
-    <button onclick="switchPage('settings')" data-nav="settings" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-4 py-1 rounded-xl text-[11px] font-medium">
+    <button onclick="switchPage('calendar')" data-nav="calendar" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium">
+      <i class="ph ph-calendar-dots text-xl"></i>
+      <span>ปฏิทิน</span>
+    </button>
+    <button onclick="switchPage('settings')" data-nav="settings" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium">
       <i class="ph ph-gear-six text-xl"></i>
       <span>ตั้งค่า</span>
     </button>
@@ -1016,6 +1196,7 @@
 
     function getDefaultData() {
       return {
+        cycleStartDay: 1,
         accounts: [],
         investments: [],
         categories: {
@@ -1038,8 +1219,177 @@
       };
     }
 
+    function getLocalTodayStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    // ==================== COLOR PRESETS & DROPDOWN ====================
+    const ENTITY_COLORS = [
+      { value: '#4f46e5', name: 'น้ำเงิน Indigo' },
+      { value: '#0284c7', name: 'ฟ้า Sky (กรุงไทย)' },
+      { value: '#1e40af', name: 'น้ำเงินเข้ม (กรุงเทพ)' },
+      { value: '#059669', name: 'เขียว Emerald (กสิกร)' },
+      { value: '#7c3aed', name: 'ม่วง Violet (SCB)' },
+      { value: '#d97706', name: 'เหลืองทอง Amber (กรุงศรี)' },
+      { value: '#db2777', name: 'ชมพู Pink (ออมสิน)' },
+      { value: '#e11d48', name: 'แดง Rose (CIMB / TTB)' },
+      { value: '#0d9488', name: 'เขียวน้ำทะเล Teal' },
+      { value: '#475569', name: 'เทาเข้ม Slate (เงินสด)' }
+    ];
+
+    const colorDropdownState = {
+      'new-account': '#4f46e5',
+      'new-invest': '#7c3aed',
+      'edit-entity': '#4f46e5'
+    };
+
+    let editingEntityContext = null; // { kind: 'account' | 'investment', id: string }
+
+    function getColorName(hex) {
+      const found = ENTITY_COLORS.find(c => c.value.toLowerCase() === (hex || '').toLowerCase());
+      return found ? found.name : hex;
+    }
+
+    function renderColorDropdown(key, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const selected = colorDropdownState[key] || ENTITY_COLORS[0].value;
+      const selectedName = getColorName(selected);
+
+      container.innerHTML = `
+        <div class="relative color-dd-wrapper" data-dd-key="${key}">
+          <button
+            type="button"
+            onclick="toggleColorDropdown('${key}', event)"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 flex items-center justify-between gap-2 transition"
+          >
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-black/10 shadow-xs" style="background-color: ${selected}"></span>
+              <span class="truncate">${selectedName}</span>
+            </span>
+            <i class="ph ph-caret-down text-slate-400 text-sm shrink-0"></i>
+          </button>
+
+          <div
+            id="color-dd-menu-${key}"
+            class="hidden absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 max-h-56 overflow-y-auto"
+          >
+            ${ENTITY_COLORS.map(c => {
+              const isSelected = c.value.toLowerCase() === selected.toLowerCase();
+              return `
+                <button
+                  type="button"
+                  onclick="selectColorDropdown('${key}', '${c.value}', '${containerId}', event)"
+                  class="w-full px-3 py-2 text-left text-xs sm:text-sm flex items-center justify-between gap-2 hover:bg-slate-50 transition ${isSelected ? 'bg-indigo-50/70 font-semibold text-indigo-700' : 'text-slate-700'}"
+                >
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: ${c.value}"></span>
+                    <span class="truncate">${c.name}</span>
+                  </span>
+                  ${isSelected ? '<i class="ph ph-check text-indigo-600 text-sm shrink-0"></i>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleColorDropdown(key, event) {
+      if (event) event.stopPropagation();
+      const targetMenu = document.getElementById(`color-dd-menu-${key}`);
+      if (!targetMenu) return;
+      const isHidden = targetMenu.classList.contains('hidden');
+      closeAllColorDropdowns();
+      if (isHidden) {
+        targetMenu.classList.remove('hidden');
+      }
+    }
+
+    function selectColorDropdown(key, colorValue, containerId, event) {
+      if (event) event.stopPropagation();
+      colorDropdownState[key] = colorValue;
+      renderColorDropdown(key, containerId);
+    }
+
+    function closeAllColorDropdowns() {
+      document.querySelectorAll('[id^="color-dd-menu-"]').forEach(menu => {
+        menu.classList.add('hidden');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.color-dd-wrapper')) {
+        closeAllColorDropdowns();
+      }
+    });
+
+    function openEditEntityModal(kind, id) {
+      const item = kind === 'account'
+        ? appData.accounts.find(a => a.id === id)
+        : appData.investments.find(i => i.id === id);
+      if (!item) return;
+
+      editingEntityContext = { kind, id };
+      document.getElementById('edit-entity-title').textContent =
+        kind === 'account' ? 'แก้ไขบัญชีธนาคาร / เงินสด' : 'แก้ไขสินทรัพย์ลงทุน (พอร์ตหุ้น)';
+      document.getElementById('edit-entity-name').value = item.name;
+
+      const iconWrap = document.getElementById('edit-entity-icon-wrap');
+      iconWrap.className = kind === 'account'
+        ? 'w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center'
+        : 'w-9 h-9 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center';
+
+      colorDropdownState['edit-entity'] = item.color || (kind === 'account' ? '#4f46e5' : '#7c3aed');
+      renderColorDropdown('edit-entity', 'edit-entity-color-dropdown');
+
+      const modal = document.getElementById('edit-entity-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditEntityModal() {
+      const modal = document.getElementById('edit-entity-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      editingEntityContext = null;
+    }
+
+    function saveEditEntity(e) {
+      e.preventDefault();
+      if (!editingEntityContext) return;
+      const newName = document.getElementById('edit-entity-name').value.trim();
+      if (!newName) return;
+      const newColor = colorDropdownState['edit-entity'];
+
+      if (editingEntityContext.kind === 'account') {
+        const acc = appData.accounts.find(a => a.id === editingEntityContext.id);
+        if (acc) {
+          acc.name = newName;
+          acc.color = newColor;
+          acc.type = newName.includes('เงินสด') ? 'cash' : 'bank';
+        }
+      } else {
+        const inv = appData.investments.find(i => i.id === editingEntityContext.id);
+        if (inv) {
+          inv.name = newName;
+          inv.color = newColor;
+        }
+      }
+
+      saveData();
+      closeEditEntityModal();
+      renderAll();
+      showToast(`บันทึกการแก้ไข "${newName}" เรียบร้อย`);
+    }
+
     let appData = getDefaultData();
     let currentTxType = 'income';
+    let dashboardCycleOffset = 0;
+    let calendarViewYear = new Date().getFullYear();
+    let calendarViewMonth = new Date().getMonth();
+    let selectedCalendarDate = getLocalTodayStr();
     let incomeExpenseChartInstance = null;
     let expenseCategoryChartInstance = null;
     let pendingConfirmCallback = null;
@@ -1064,6 +1414,7 @@
         appData = {
           ...getDefaultData(),
           ...data.data,
+          cycleStartDay: Math.min(31, Math.max(1, parseInt(data.data.cycleStartDay, 10) || 1)),
           categories: {
             ...getDefaultData().categories,
             ...(data.data.categories || {})
@@ -1111,6 +1462,99 @@
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
+    }
+
+    // ==================== BILLING CYCLE HELPERS ====================
+    function getDaysInMonth(year, monthIndex) {
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    function toYMD(year, monthIndex, day) {
+      return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function formatThaiShortDate(ymd) {
+      if (!ymd) return '';
+      const [y, m, d] = ymd.split('-').map(Number);
+      const monthsShort = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+      return `${d} ${monthsShort[m - 1]} ${(y + 543) % 100}`;
+    }
+
+    function formatThaiFullDate(ymd) {
+      if (!ymd) return '';
+      const [y, m, d] = ymd.split('-').map(Number);
+      const monthsFull = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+      const daysFull = ['วันอาทิตย์','วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์'];
+      const dt = new Date(y, m - 1, d);
+      return `${daysFull[dt.getDay()]}ที่ ${d} ${monthsFull[m - 1]} ${y + 543}`;
+    }
+
+    function getCycleBoundsForAnchor(anchorYear, anchorMonth, startDay) {
+      const clampedStartDay = Math.min(startDay, getDaysInMonth(anchorYear, anchorMonth));
+      const startStr = toYMD(anchorYear, anchorMonth, clampedStartDay);
+
+      if (startDay === 1) {
+        const lastDay = getDaysInMonth(anchorYear, anchorMonth);
+        const endStr = toYMD(anchorYear, anchorMonth, lastDay);
+        return {
+          key: `${anchorYear}-${String(anchorMonth + 1).padStart(2, '0')}`,
+          startStr,
+          endStr,
+          label: `${formatThaiShortDate(startStr)} - ${formatThaiShortDate(endStr)}`
+        };
+      }
+
+      let nextYear = anchorYear;
+      let nextMonth = anchorMonth + 1;
+      if (nextMonth > 11) {
+        nextMonth = 0;
+        nextYear += 1;
+      }
+
+      const nextCycleStartDay = Math.min(startDay, getDaysInMonth(nextYear, nextMonth));
+      const endDateObj = new Date(nextYear, nextMonth, nextCycleStartDay - 1);
+      const endStr = toYMD(endDateObj.getFullYear(), endDateObj.getMonth(), endDateObj.getDate());
+
+      return {
+        key: startStr,
+        startStr,
+        endStr,
+        label: `${formatThaiShortDate(startStr)} - ${formatThaiShortDate(endStr)}`
+      };
+    }
+
+    function getCycleForDate(dateStr, startDay = appData.cycleStartDay || 1) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      let anchorYear = y;
+      let anchorMonth = m - 1;
+
+      if (startDay > 1 && d < startDay) {
+        anchorMonth -= 1;
+        if (anchorMonth < 0) {
+          anchorMonth = 11;
+          anchorYear -= 1;
+        }
+      }
+
+      return getCycleBoundsForAnchor(anchorYear, anchorMonth, startDay);
+    }
+
+    function getActiveDashboardCycle() {
+      const startDay = appData.cycleStartDay || 1;
+      const todayCycle = getCycleForDate(getLocalTodayStr(), startDay);
+      const [ty, tm] = todayCycle.startStr.split('-').map(Number);
+      const targetDate = new Date(ty, (tm - 1) + dashboardCycleOffset, 1);
+      return getCycleBoundsForAnchor(targetDate.getFullYear(), targetDate.getMonth(), startDay);
+    }
+
+    function shiftDashboardCycle(delta) {
+      dashboardCycleOffset += delta;
+      renderDashboard();
+    }
+
+    function resetDashboardCycle() {
+      dashboardCycleOffset = 0;
+      renderDashboard();
     }
 
     function showToast(message, type = 'success') {
@@ -1161,6 +1605,7 @@
         'ข้อมูลทั้งหมดที่คุณแก้ไขจะถูกแทนที่ด้วยข้อมูลเริ่มต้น ต้องการดำเนินการต่อหรือไม่?',
         () => {
           appData = getDefaultData();
+          dashboardCycleOffset = 0;
           saveData();
           renderAll();
           showToast('รีเซ็ตข้อมูลเป็นค่าเริ่มต้นเรียบร้อย');
@@ -1223,7 +1668,7 @@
 
     // ==================== NAVIGATION ====================
     function switchPage(page) {
-      ['dashboard', 'transactions', 'settings'].forEach(p => {
+      ['dashboard', 'transactions', 'calendar', 'settings'].forEach(p => {
         document.getElementById(`page-${p}`).classList.toggle('hidden', p !== page);
       });
 
@@ -1238,7 +1683,7 @@
 
       document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
         const isActive = btn.dataset.nav === page;
-        btn.className = `nav-btn-mobile flex flex-col items-center gap-0.5 px-4 py-1 rounded-xl text-[11px] font-medium transition ${
+        btn.className = `nav-btn-mobile flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium transition ${
           isActive ? 'text-indigo-600 bg-indigo-50/70' : 'text-slate-500'
         }`;
       });
@@ -1248,6 +1693,8 @@
       } else if (page === 'transactions') {
         renderTxFormFields();
         renderTransactionsTable();
+      } else if (page === 'calendar') {
+        renderCalendar();
       } else if (page === 'settings') {
         renderSettings();
       }
@@ -1262,82 +1709,107 @@
       const totalInvest = Object.values(invValues).reduce((s, v) => s + v, 0);
       const totalWealth = totalAccounts + totalInvest;
 
-      const now = new Date();
-      const currentYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const startDay = appData.cycleStartDay || 1;
+      const cycle = getActiveDashboardCycle();
 
-      const monthNamesTH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-      document.getElementById('current-month-label').textContent = `สรุปข้อมูลประจำเดือน ${monthNamesTH[now.getMonth()]} ${now.getFullYear() + 543}`;
+      document.getElementById('current-month-label').textContent =
+        `สรุปรอบบัญชีวันที่ ${cycle.label} (ตั้งตัดรอบทุกวันที่ ${startDay})`;
+      document.getElementById('dashboard-cycle-range').textContent = cycle.label;
 
-      let monthIncome = 0;
-      let monthExpense = 0;
-      const monthCatExpense = {};
+      const badgeEl = document.getElementById('dashboard-cycle-badge');
+      const resetBtn = document.getElementById('btn-reset-cycle');
+      if (dashboardCycleOffset === 0) {
+        badgeEl.textContent = `รอบปัจจุบัน (เริ่มวันที่ ${startDay})`;
+        badgeEl.className = 'text-[10px] text-indigo-600 font-medium';
+        resetBtn.classList.add('hidden');
+      } else {
+        badgeEl.textContent = dashboardCycleOffset < 0
+          ? `ย้อนหลัง ${Math.abs(dashboardCycleOffset)} รอบ`
+          : `ล่วงหน้า ${dashboardCycleOffset} รอบ`;
+        badgeEl.className = 'text-[10px] text-amber-600 font-medium';
+        resetBtn.classList.remove('hidden');
+      }
+
+      let cycleIncome = 0;
+      let cycleExpense = 0;
+      const cycleCatExpense = {};
+      const cycleTransactions = [];
 
       appData.transactions.forEach(tx => {
-        if (tx.date && tx.date.startsWith(currentYM)) {
-          if (tx.type === 'income') monthIncome += Number(tx.amount);
-          else if (tx.type === 'invest' && tx.subType === 'dividend') monthIncome += Number(tx.amount);
+        if (tx.date && tx.date >= cycle.startStr && tx.date <= cycle.endStr) {
+          cycleTransactions.push(tx);
+          if (tx.type === 'income') cycleIncome += Number(tx.amount);
+          else if (tx.type === 'invest' && tx.subType === 'dividend') cycleIncome += Number(tx.amount);
           else if (tx.type === 'expense') {
             const amt = Number(tx.amount);
-            monthExpense += amt;
+            cycleExpense += amt;
             const cat = tx.category || 'อื่นๆ';
-            monthCatExpense[cat] = (monthCatExpense[cat] || 0) + amt;
+            cycleCatExpense[cat] = (cycleCatExpense[cat] || 0) + amt;
           }
         }
       });
 
       document.getElementById('kpi-total-wealth').textContent = formatTHB(totalWealth);
-      document.getElementById('kpi-month-income').textContent = formatTHB(monthIncome);
-      document.getElementById('kpi-month-expense').textContent = formatTHB(monthExpense);
+      document.getElementById('kpi-month-income').textContent = formatTHB(cycleIncome);
+      document.getElementById('kpi-month-expense').textContent = formatTHB(cycleExpense);
       document.getElementById('kpi-total-invest').textContent = formatTHB(totalInvest);
       document.getElementById('kpi-invest-count').textContent = `จำนวน ${appData.investments.length} สินทรัพย์`;
 
-      renderDashboardBudgets(monthCatExpense);
+      renderDashboardBudgets(cycleCatExpense);
 
       const accGrid = document.getElementById('dashboard-accounts-grid');
-      accGrid.innerHTML = appData.accounts.map(acc => {
-        const bal = accBalances[acc.id] || 0;
-        const icon = acc.type === 'cash' ? 'ph-money' : 'ph-bank';
-        return `
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: ${acc.color || '#4f46e5'}">
-                <i class="ph ${icon} text-xl"></i>
+      if (appData.accounts.length === 0) {
+        accGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 bg-white rounded-2xl p-4 border border-dashed border-slate-200 text-center">ยังไม่มีบัญชีธนาคารหรือเงินสด กรุณาเพิ่มในหน้าตั้งค่า</div>`;
+      } else {
+        accGrid.innerHTML = appData.accounts.map(acc => {
+          const bal = accBalances[acc.id] || 0;
+          const icon = acc.type === 'cash' ? 'ph-money' : 'ph-bank';
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: ${acc.color || '#4f46e5'}">
+                  <i class="ph ${icon} text-xl"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-semibold text-slate-900 text-sm truncate">${acc.name}</p>
+                  <p class="text-[11px] text-slate-400">${acc.type === 'cash' ? 'เงินสดในมือ' : 'บัญชีธนาคาร'}</p>
+                </div>
               </div>
-              <div class="min-w-0">
-                <p class="font-semibold text-slate-900 text-sm truncate">${acc.name}</p>
-                <p class="text-[11px] text-slate-400">${acc.type === 'cash' ? 'เงินสดในมือ' : 'บัญชีธนาคาร'}</p>
-              </div>
+              <p class="font-bold text-sm sm:text-base whitespace-nowrap ${bal < 0 ? 'text-rose-600' : 'text-slate-900'}">${formatTHB(bal)}</p>
             </div>
-            <p class="font-bold text-sm sm:text-base whitespace-nowrap ${bal < 0 ? 'text-rose-600' : 'text-slate-900'}">${formatTHB(bal)}</p>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
 
       const invGrid = document.getElementById('dashboard-investments-grid');
-      invGrid.innerHTML = appData.investments.map(inv => {
-        const val = invValues[inv.id] || 0;
-        return `
-          <div class="bg-white rounded-2xl p-4 border border-violet-100 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: ${inv.color || '#7c3aed'}">
-                <i class="ph ph-chart-line-up text-xl"></i>
+      if (appData.investments.length === 0) {
+        invGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 bg-white rounded-2xl p-4 border border-dashed border-slate-200 text-center">ยังไม่มีสินทรัพย์ลงทุน</div>`;
+      } else {
+        invGrid.innerHTML = appData.investments.map(inv => {
+          const val = invValues[inv.id] || 0;
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-violet-100 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: ${inv.color || '#7c3aed'}">
+                  <i class="ph ph-chart-line-up text-xl"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-semibold text-slate-900 text-sm truncate">${inv.name}</p>
+                  <p class="text-[11px] text-violet-500 font-medium">พอร์ตลงทุนระยะยาว</p>
+                </div>
               </div>
-              <div class="min-w-0">
-                <p class="font-semibold text-slate-900 text-sm truncate">${inv.name}</p>
-                <p class="text-[11px] text-violet-500 font-medium">พอร์ตลงทุนระยะยาว</p>
-              </div>
+              <p class="font-bold text-sm sm:text-base text-violet-700 whitespace-nowrap">${formatTHB(val)}</p>
             </div>
-            <p class="font-bold text-sm sm:text-base text-violet-700 whitespace-nowrap">${formatTHB(val)}</p>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
 
-      const recent = [...appData.transactions]
+      const recent = [...cycleTransactions]
         .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id))
-        .slice(0, 6);
+        .slice(0, 8);
       const tbody = document.getElementById('recent-transactions-body');
       if (recent.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-xs">ยังไม่มีรายการธุรกรรม</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-xs">ยังไม่มีรายการธุรกรรมในรอบนี้</td></tr>`;
       } else {
         tbody.innerHTML = recent.map(tx => {
           const meta = getTxDisplayMeta(tx);
@@ -1361,10 +1833,10 @@
         }).join('');
       }
 
-      renderCharts();
+      renderCharts(cycleCatExpense);
     }
 
-    function renderDashboardBudgets(monthCatExpense) {
+    function renderDashboardBudgets(cycleCatExpense) {
       const grid = document.getElementById('dashboard-budgets-grid');
       const summaryEl = document.getElementById('dashboard-budget-summary');
       const budgets = appData.budgets || {};
@@ -1375,7 +1847,7 @@
         summaryEl.textContent = 'ยังไม่ได้กำหนดงบประมาณรายจ่ายในแต่ละหมวดหมู่';
         grid.innerHTML = `
           <div class="col-span-full rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-5 text-center">
-            <p class="text-xs sm:text-sm text-slate-500 mb-2.5">ตั้งวงเงินงบประมาณรายเดือนเพื่อควบคุมค่าใช้จ่ายในแต่ละหมวดหมู่</p>
+            <p class="text-xs sm:text-sm text-slate-500 mb-2.5">ตั้งวงเงินงบประมาณรายรอบเพื่อควบคุมค่าใช้จ่ายในแต่ละหมวดหมู่</p>
             <button onclick="switchPage('settings')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700 transition shadow-sm">
               <i class="ph ph-sliders-horizontal text-sm"></i> ตั้งค่างบประมาณเลย
             </button>
@@ -1389,7 +1861,7 @@
 
       grid.innerHTML = budgetedCats.map(cat => {
         const limit = Number(budgets[cat] || 0);
-        const spent = Number(monthCatExpense[cat] || 0);
+        const spent = Number(cycleCatExpense[cat] || 0);
         totalBudget += limit;
         totalSpentInBudget += spent;
 
@@ -1487,25 +1959,32 @@
       };
     }
 
-    function renderCharts() {
-      const monthly = {};
+    function renderCharts(cycleCatExpense = {}) {
+      const startDay = appData.cycleStartDay || 1;
+      const cycleBuckets = {};
+
       appData.transactions.forEach(tx => {
         if (!tx.date) return;
-        const ym = tx.date.slice(0, 7);
-        if (!monthly[ym]) monthly[ym] = { income: 0, expense: 0 };
-        if (tx.type === 'income') monthly[ym].income += Number(tx.amount);
-        else if (tx.type === 'invest' && tx.subType === 'dividend') monthly[ym].income += Number(tx.amount);
-        else if (tx.type === 'expense') monthly[ym].expense += Number(tx.amount);
+        const c = getCycleForDate(tx.date, startDay);
+        if (!cycleBuckets[c.startStr]) {
+          cycleBuckets[c.startStr] = { income: 0, expense: 0, label: c.label };
+        }
+        if (tx.type === 'income') cycleBuckets[c.startStr].income += Number(tx.amount);
+        else if (tx.type === 'invest' && tx.subType === 'dividend') cycleBuckets[c.startStr].income += Number(tx.amount);
+        else if (tx.type === 'expense') cycleBuckets[c.startStr].expense += Number(tx.amount);
       });
 
-      const sortedYMs = Object.keys(monthly).sort().slice(-6);
-      const labels = sortedYMs.map(ym => {
-        const [y, m] = ym.split('-');
-        const monthsShort = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-        return `${monthsShort[parseInt(m, 10) - 1]} ${(parseInt(y, 10) + 543) % 100}`;
+      const sortedKeys = Object.keys(cycleBuckets).sort().slice(-6);
+      const labels = sortedKeys.map(k => {
+        if (startDay === 1) {
+          const [y, m] = k.split('-');
+          const monthsShort = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+          return `${monthsShort[parseInt(m, 10) - 1]} ${(parseInt(y, 10) + 543) % 100}`;
+        }
+        return formatThaiShortDate(k);
       });
-      const incData = sortedYMs.map(ym => monthly[ym].income);
-      const expData = sortedYMs.map(ym => monthly[ym].expense);
+      const incData = sortedKeys.map(k => cycleBuckets[k].income);
+      const expData = sortedKeys.map(k => cycleBuckets[k].expense);
 
       const ctxBar = document.getElementById('incomeExpenseChart').getContext('2d');
       if (incomeExpenseChartInstance) incomeExpenseChartInstance.destroy();
@@ -1537,6 +2016,10 @@
             legend: { position: 'top', labels: { font: { family: 'Prompt' } } },
             tooltip: {
               callbacks: {
+                title: (items) => {
+                  const idx = items[0]?.dataIndex;
+                  return idx !== undefined ? `รอบ ${cycleBuckets[sortedKeys[idx]].label}` : '';
+                },
                 label: (ctx) => `${ctx.dataset.label}: ${formatTHB(ctx.raw)}`
               }
             }
@@ -1558,16 +2041,8 @@
         }
       });
 
-      const catTotals = {};
-      appData.transactions.forEach(tx => {
-        if (tx.type === 'expense') {
-          const cat = tx.category || 'อื่นๆ';
-          catTotals[cat] = (catTotals[cat] || 0) + Number(tx.amount);
-        }
-      });
-
-      const catLabels = Object.keys(catTotals);
-      const catValues = Object.values(catTotals);
+      const catLabels = Object.keys(cycleCatExpense);
+      const catValues = Object.values(cycleCatExpense);
       const emptyEl = document.getElementById('expense-chart-empty');
       const canvasPie = document.getElementById('expenseCategoryChart');
 
@@ -1613,6 +2088,159 @@
           }
         });
       }
+    }
+
+    // ==================== CALENDAR PAGE ====================
+    function shiftCalendarMonth(delta) {
+      calendarViewMonth += delta;
+      if (calendarViewMonth > 11) {
+        calendarViewMonth = 0;
+        calendarViewYear += 1;
+      } else if (calendarViewMonth < 0) {
+        calendarViewMonth = 11;
+        calendarViewYear -= 1;
+      }
+      renderCalendar();
+    }
+
+    function goCalendarToday() {
+      const now = new Date();
+      calendarViewYear = now.getFullYear();
+      calendarViewMonth = now.getMonth();
+      selectedCalendarDate = getLocalTodayStr();
+      renderCalendar();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedCalendarDate = dateStr;
+      renderCalendar();
+    }
+
+    function quickAddForSelectedDate() {
+      switchPage('transactions');
+      const dateInput = document.getElementById('tx-date');
+      if (dateInput && selectedCalendarDate) {
+        dateInput.value = selectedCalendarDate;
+      }
+    }
+
+    function renderCalendar() {
+      const monthsFull = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+      document.getElementById('calendar-month-title').textContent = `${monthsFull[calendarViewMonth]} ${calendarViewYear + 543}`;
+
+      const ymPrefix = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, '0')}`;
+      const dailyMap = {};
+      let monthIncome = 0;
+      let monthExpense = 0;
+
+      appData.transactions.forEach(tx => {
+        if (!tx.date) return;
+        if (!dailyMap[tx.date]) {
+          dailyMap[tx.date] = { income: 0, expense: 0, otherCount: 0, items: [] };
+        }
+        dailyMap[tx.date].items.push(tx);
+
+        const amt = Number(tx.amount || 0);
+        if (tx.type === 'income' || (tx.type === 'invest' && tx.subType === 'dividend')) {
+          dailyMap[tx.date].income += amt;
+          if (tx.date.startsWith(ymPrefix)) monthIncome += amt;
+        } else if (tx.type === 'expense') {
+          dailyMap[tx.date].expense += amt;
+          if (tx.date.startsWith(ymPrefix)) monthExpense += amt;
+        } else {
+          dailyMap[tx.date].otherCount += 1;
+        }
+      });
+
+      document.getElementById('cal-month-income').textContent = formatTHB(monthIncome);
+      document.getElementById('cal-month-expense').textContent = formatTHB(monthExpense);
+      const net = monthIncome - monthExpense;
+      const netEl = document.getElementById('cal-month-net');
+      netEl.textContent = (net > 0 ? '+' : '') + formatTHB(net);
+      netEl.className = `text-base sm:text-xl font-bold mt-1 ${net > 0 ? 'text-emerald-600' : net < 0 ? 'text-rose-600' : 'text-slate-900'}`;
+
+      const firstWeekday = new Date(calendarViewYear, calendarViewMonth, 1).getDay();
+      const totalDays = getDaysInMonth(calendarViewYear, calendarViewMonth);
+      const todayStr = getLocalTodayStr();
+      const startDay = appData.cycleStartDay || 1;
+      const cycleStartOfMonth = Math.min(startDay, totalDays);
+
+      const cells = [];
+      for (let i = 0; i < firstWeekday; i++) {
+        cells.push(`<div class="min-h-[68px] sm:min-h-[78px] rounded-xl bg-slate-50/40"></div>`);
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const dateStr = toYMD(calendarViewYear, calendarViewMonth, d);
+        const info = dailyMap[dateStr];
+        const isSelected = dateStr === selectedCalendarDate;
+        const isToday = dateStr === todayStr;
+        const isCycleStart = d === cycleStartOfMonth;
+
+        let borderClass = 'border-slate-100 hover:border-indigo-300 bg-white';
+        if (isSelected) {
+          borderClass = 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-500/20';
+        } else if (isCycleStart) {
+          borderClass = 'border-indigo-300 bg-indigo-50/30 hover:border-indigo-400';
+        }
+
+        const compactMoney = (n) => n >= 1000 ? `${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}k` : n.toLocaleString('th-TH');
+
+        cells.push(`
+          <button type="button" onclick="selectCalendarDate('${dateStr}')" class="min-h-[68px] sm:min-h-[78px] p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition ${borderClass}">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center ${
+                isToday ? 'bg-indigo-600 text-white' : isSelected ? 'text-indigo-700' : 'text-slate-700'
+              }">${d}</span>
+              ${info?.otherCount ? `<span class="w-1.5 h-1.5 rounded-full bg-indigo-500" title="มีรายการโอน/ลงทุน"></span>` : ''}
+            </div>
+            <div class="w-full space-y-0.5 mt-1 overflow-hidden">
+              ${info?.income > 0 ? `<p class="text-[10px] font-semibold text-emerald-600 truncate leading-tight">+${compactMoney(info.income)}</p>` : ''}
+              ${info?.expense > 0 ? `<p class="text-[10px] font-semibold text-rose-600 truncate leading-tight">-${compactMoney(info.expense)}</p>` : ''}
+            </div>
+          </button>
+        `);
+      }
+
+      document.getElementById('calendar-days-grid').innerHTML = cells.join('');
+      renderSelectedCalendarDayPanel(dailyMap[selectedCalendarDate]);
+    }
+
+    function renderSelectedCalendarDayPanel(dayInfo) {
+      document.getElementById('cal-selected-date-title').textContent = formatThaiFullDate(selectedCalendarDate);
+      document.getElementById('cal-day-income').textContent = formatTHB(dayInfo?.income || 0);
+      document.getElementById('cal-day-expense').textContent = formatTHB(dayInfo?.expense || 0);
+
+      const listEl = document.getElementById('cal-day-tx-list');
+      const items = dayInfo?.items || [];
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-10 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
+            <i class="ph ph-calendar-blank text-3xl text-slate-300"></i>
+            <p class="text-xs text-slate-400 mt-1.5">ไม่มีรายการบันทึกรายรับ-รายจ่ายในวันนี้</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(tx => {
+        const meta = getTxDisplayMeta(tx);
+        return `
+          <div class="p-3 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-white hover:shadow-sm transition flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${meta.badgeClass}">${meta.label}</span>
+                <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${meta.title}</p>
+              </div>
+              <p class="text-[11px] text-slate-400 truncate">${meta.subtitle}</p>
+            </div>
+            <p class="text-xs sm:text-sm font-bold whitespace-nowrap ${meta.amountClass}">
+              ${meta.prefix}${formatTHB(tx.amount)}
+            </p>
+          </div>
+        `;
+      }).join('');
     }
 
     // ==================== TRANSACTIONS PAGE ====================
@@ -1714,7 +2342,7 @@
 
       const dateInput = document.getElementById('tx-date');
       if (!dateInput.value) {
-        dateInput.value = new Date().toISOString().split('T')[0];
+        dateInput.value = getLocalTodayStr();
       }
     }
 
@@ -1831,22 +2459,61 @@
     }
 
     // ==================== SETTINGS PAGE ====================
+    function renderCycleSettings() {
+      const select = document.getElementById('setting-cycle-day');
+      if (!select) return;
+      const currentDay = appData.cycleStartDay || 1;
+      select.innerHTML = Array.from({ length: 31 }, (_, i) => {
+        const d = i + 1;
+        const label = d === 1 ? 'วันที่ 1 (ตามเดือนปฏิทิน)' : `วันที่ ${d} ของทุกเดือน`;
+        return `<option value="${d}" ${d === currentDay ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+      updateCyclePreview();
+    }
+
+    function updateCyclePreview() {
+      const select = document.getElementById('setting-cycle-day');
+      const preview = document.getElementById('cycle-setting-preview');
+      if (!select || !preview) return;
+      const day = parseInt(select.value, 10) || 1;
+      const sampleCycle = getCycleForDate(getLocalTodayStr(), day);
+      preview.textContent = `ตัวอย่างรอบปัจจุบัน: ${sampleCycle.label}`;
+    }
+
+    function saveCycleSetting() {
+      const select = document.getElementById('setting-cycle-day');
+      const day = Math.min(31, Math.max(1, parseInt(select.value, 10) || 1));
+      appData.cycleStartDay = day;
+      dashboardCycleOffset = 0;
+      saveData();
+      updateCyclePreview();
+      showToast(`ตั้งค่าวันเริ่มรอบเป็นวันที่ ${day} เรียบร้อยแล้ว`);
+    }
+
     function renderSettings() {
+      renderCycleSettings();
+      renderColorDropdown('new-account', 'new-account-color-dropdown');
+      renderColorDropdown('new-invest', 'new-invest-color-dropdown');
       const { accBalances, invValues } = calculateBalances();
 
       document.getElementById('settings-account-count').textContent = `${appData.accounts.length} บัญชี`;
       document.getElementById('settings-accounts-list').innerHTML = appData.accounts.map(acc => `
         <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50/60">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${acc.color || '#4f46e5'}"></span>
+            <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: ${acc.color || '#4f46e5'}"></span>
             <div class="min-w-0">
               <p class="text-sm font-medium text-slate-800 truncate">${acc.name}</p>
               <p class="text-[11px] text-slate-400">ยอดเริ่มต้น: ${formatTHB(acc.initialBalance)} • ปัจจุบัน: ${formatTHB(accBalances[acc.id] || 0)}</p>
             </div>
           </div>
-          <button onclick="deleteAccount('${acc.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="ลบบัญชี">
-            <i class="ph ph-trash text-base"></i>
-          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openEditEntityModal('account', '${acc.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="แก้ไขชื่อและสีบัญชี">
+              <i class="ph ph-pencil-simple text-base"></i>
+            </button>
+            <button onclick="deleteAccount('${acc.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="ลบบัญชี">
+              <i class="ph ph-trash text-base"></i>
+            </button>
+          </div>
         </div>
       `).join('');
 
@@ -1854,15 +2521,20 @@
       document.getElementById('settings-invest-list').innerHTML = appData.investments.map(inv => `
         <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50/60">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${inv.color || '#7c3aed'}"></span>
+            <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: ${inv.color || '#7c3aed'}"></span>
             <div class="min-w-0">
               <p class="text-sm font-medium text-slate-800 truncate">${inv.name}</p>
               <p class="text-[11px] text-slate-400">มูลค่าเริ่มต้น: ${formatTHB(inv.initialValue)} • ปัจจุบัน: ${formatTHB(invValues[inv.id] || 0)}</p>
             </div>
           </div>
-          <button onclick="deleteInvestment('${inv.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="ลบสินทรัพย์">
-            <i class="ph ph-trash text-base"></i>
-          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openEditEntityModal('investment', '${inv.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-violet-600 hover:bg-violet-50 transition" title="แก้ไขชื่อและสีสินทรัพย์">
+              <i class="ph ph-pencil-simple text-base"></i>
+            </button>
+            <button onclick="deleteInvestment('${inv.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="ลบสินทรัพย์">
+              <i class="ph ph-trash text-base"></i>
+            </button>
+          </div>
         </div>
       `).join('');
 
@@ -1934,14 +2606,14 @@
       e.preventDefault();
       const name = document.getElementById('new-account-name').value.trim();
       const bal = parseFloat(document.getElementById('new-account-balance').value) || 0;
+      const selectedColor = colorDropdownState['new-account'] || ENTITY_COLORS[0].value;
       if (!name) return;
-      const colors = ['#4f46e5', '#0284c7', '#059669', '#d97706', '#7c3aed', '#db2777'];
       appData.accounts.push({
         id: 'acc_' + Date.now(),
         name,
         type: name.includes('เงินสด') ? 'cash' : 'bank',
         initialBalance: bal,
-        color: colors[appData.accounts.length % colors.length]
+        color: selectedColor
       });
       saveData();
       document.getElementById('new-account-name').value = '';
@@ -1967,13 +2639,13 @@
       e.preventDefault();
       const name = document.getElementById('new-invest-name').value.trim();
       const val = parseFloat(document.getElementById('new-invest-value').value) || 0;
+      const selectedColor = colorDropdownState['new-invest'] || ENTITY_COLORS[4].value;
       if (!name) return;
-      const colors = ['#7c3aed', '#2563eb', '#0891b2', '#9333ea'];
       appData.investments.push({
         id: 'inv_' + Date.now(),
         name,
         initialValue: val,
-        color: colors[appData.investments.length % colors.length]
+        color: selectedColor
       });
       saveData();
       document.getElementById('new-invest-name').value = '';
@@ -2022,6 +2694,7 @@
       setTxType(currentTxType);
       renderDashboard();
       renderTransactionsTable();
+      renderCalendar();
       renderSettings();
     }
 
